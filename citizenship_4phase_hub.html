@@ -216,6 +216,7 @@
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2 text-slate-900 font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
+        <a href="./index.html" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition" title="Back to Study Hubs Home">← Back</a>
         <span>🍁</span>
         <span>Citizenship 4-Phase Hub</span>
       </div>
@@ -264,7 +265,7 @@
     <!-- ========================================== -->
     <!-- NARRATIVE VIEW (PHASES 1–4)                -->
     <!-- ========================================== -->
-    <section id="view-narrative" class="space-y-4">
+    <section id="view-narrative" class="hidden space-y-4">
       <div class="no-print flex flex-wrap items-center justify-between gap-2 px-1">
         <p id="narrative-caption" class="text-xs sm:text-sm text-slate-500"></p>
         <nav id="narrative-jumps" class="flex flex-wrap items-center gap-1 text-xs font-medium text-slate-500"></nav>
@@ -1269,7 +1270,7 @@
     <!-- ========================================== -->
     <!-- PRACTICE TEST VIEW (PHASES 1–4)            -->
     <!-- ========================================== -->
-    <section id="view-test" class="hidden max-w-4xl mx-auto">
+    <section id="view-test" class="max-w-4xl mx-auto">
 
       <!-- Category Picker Screen -->
       <div id="test-home" class="space-y-5">
@@ -1280,12 +1281,8 @@
             <p id="test-home-sub" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
           </div>
 
-          <!-- Phase 1 Scope Selector -->
-          <div id="p1-scope-wrap" class="inline-flex rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold" role="group" aria-label="Question Scope">
-            <button type="button" id="scope-fed_bc" onclick="setScope('fed_bc')" class="px-2.5 py-1.5 rounded-md bg-white text-slate-900 shadow-2xs transition">Federal + B.C.</button>
-            <button type="button" id="scope-federal" onclick="setScope('federal')" class="px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">Federal Only</button>
-            <button type="button" id="scope-all" onclick="setScope('all')" class="px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">All 226 Qs</button>
-          </div>
+          <!-- Phase 1 Scope Badge -->
+          <div id="p1-scope-wrap" class="inline-flex items-center rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700">Federal + B.C.</div>
         </div>
 
         <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
@@ -1310,15 +1307,15 @@
 
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 pt-1 px-1">
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-            <input id="opt-shuffle-q" type="checkbox" class="rounded border-slate-300">
+            <input id="opt-shuffle-q" type="checkbox" class="rounded border-slate-300" checked>
             <span>Shuffle question order</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-            <input id="opt-shuffle-o" type="checkbox" class="rounded border-slate-300">
+            <input id="opt-shuffle-o" type="checkbox" class="rounded border-slate-300" checked>
             <span>Shuffle answer options</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-            <input id="opt-auto-check" type="checkbox" class="rounded border-slate-300">
+            <input id="opt-auto-check" type="checkbox" class="rounded border-slate-300" checked>
             <span>Check immediately on click</span>
           </label>
         </div>
@@ -1395,8 +1392,8 @@
     };
 
     let currentPhase = 1;       // 1..4
-    let mainMode = 'narrative'; // 'narrative' | 'test'
-    let p1Scope = 'fed_bc';     // 'fed_bc' | 'federal' | 'all'
+    let mainMode = 'test';      // 'narrative' | 'test'
+    const p1Scope = 'fed_bc';
     let activeCatKey = null;    // 1..6 | 'all' | 'mock20'
     let quizItems = [];
     let quizViewMode = 'list';  // 'list' | 'card'
@@ -1406,24 +1403,35 @@
     function getMeta() { return PHASE_META[String(currentPhase)]; }
     function getStyle() { return ACCENT_STYLES[getMeta().accent]; }
 
-    function setPhase(p) {
+    function pushNavState(screen, catKey) {
+      try {
+        const next = { phase: currentPhase, mode: mainMode, screen: screen || 'home', catKey: catKey ?? null };
+        const cur = history.state;
+        if (cur && cur.phase === next.phase && cur.mode === next.mode && cur.screen === next.screen && cur.catKey === next.catKey) return;
+        history.pushState(next, '');
+      } catch {}
+    }
+
+    function setPhase(p, skipPush) {
       currentPhase = p;
       closePopover();
       renderShell();
       if (mainMode === 'test') {
-        showTestHome();
+        showTestHome(skipPush);
       } else {
+        if (!skipPush) pushNavState('home', null);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
-    function setMainMode(mode) {
+    function setMainMode(mode, skipPush) {
       mainMode = mode;
       closePopover();
       renderShell();
       if (mode === 'test') {
-        showTestHome();
+        showTestHome(skipPush);
       } else {
+        if (!skipPush) pushNavState('home', null);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -1548,20 +1556,7 @@
     function getScopedQuestions() {
       const raw = PHASE_QUESTIONS[String(currentPhase)] || [];
       if (currentPhase !== 1) return raw.slice();
-      if (p1Scope === 'federal') return raw.filter(q => q.scope === 'federal');
-      if (p1Scope === 'fed_bc') return raw.filter(q => q.scope === 'federal' || q.scope === 'bc');
-      return raw.slice();
-    }
-
-    function setScope(sc) {
-      p1Scope = sc;
-      ['fed_bc', 'federal', 'all'].forEach(s => {
-        const btn = document.getElementById('scope-' + s);
-        btn.className = s === sc
-          ? 'px-2.5 py-1.5 rounded-md bg-white text-slate-900 shadow-2xs transition'
-          : 'px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition';
-      });
-      renderTestHome();
+      return raw.filter(q => q.scope === 'federal' || q.scope === 'bc');
     }
 
     function bestKey(catKey) {
@@ -1584,10 +1579,11 @@
       }
     }
 
-    function showTestHome() {
+    function showTestHome(skipPush) {
       document.getElementById('test-quiz').classList.add('hidden');
       document.getElementById('test-home').classList.remove('hidden');
       renderTestHome();
+      if (!skipPush) pushNavState('home', null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1650,7 +1646,7 @@
       return { ...raw, opts: mixed.map(x => x.text), ans: mixed.findIndex(x => x.isAns), selected: null, checked: false };
     }
 
-    function startQuiz(catKey, forceShuffle) {
+    function startQuiz(catKey, forceShuffle, skipPush) {
       activeCatKey = catKey;
       const meta = getMeta();
       const st = getStyle();
@@ -1691,6 +1687,7 @@
       document.getElementById('test-quiz').classList.remove('hidden');
       document.getElementById('result-banner').classList.add('hidden');
 
+      if (!skipPush) pushNavState('quiz', catKey);
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1947,7 +1944,29 @@
       }
     });
 
+    window.addEventListener('popstate', function(e) {
+      const st = e.state;
+      if (!st) return;
+      currentPhase = st.phase || 1;
+      mainMode = st.mode || 'test';
+      closePopover();
+      renderShell();
+      if (mainMode === 'test') {
+        if (st.screen === 'quiz' && st.catKey != null) {
+          startQuiz(st.catKey, st.catKey === 'mock20', true);
+        } else {
+          showTestHome(true);
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    try {
+      history.replaceState({ phase: currentPhase, mode: mainMode, screen: 'home', catKey: null }, '');
+    } catch {}
     renderShell();
+    showTestHome(true);
   </script>
 </body>
 </html>
