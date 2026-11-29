@@ -1,0 +1,7 @@
+# Ignore everything by default so only the published site files are tracked
+*
+!.gitignore
+!index.html
+!citizenship_4phase_hub.html
+!important_dates_4phase_hub.html
+!important_people_4phase_hub.html

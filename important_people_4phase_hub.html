@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Important People — 4-Phase Canadian Citizenship Hub (Surrey, B.C.)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .chapter-card h2 {
+      font-size: 1.12rem !important;
+      line-height: 1.32 !important;
+    }
+    .prose-story p {
+      line-height: 1.75;
+      font-size: 0.875rem;
+      color: #334155;
+    }
+    mark.person-hit {
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2.5px;
+      text-decoration-skip-ink: none;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    mark.person-p1 {
+      background: linear-gradient(180deg, rgba(254, 240, 138, 0.35) 0%, rgba(253, 224, 71, 0.85) 20%, rgba(253, 224, 71, 0.9) 88%, rgba(250, 204, 21, 0.5) 100%);
+      text-decoration-color: rgba(180, 83, 9, 0.6);
+    }
+    mark.person-p2 {
+      background: linear-gradient(180deg, rgba(224, 242, 254, 0.35) 0%, rgba(186, 230, 253, 0.8) 20%, rgba(186, 230, 253, 0.85) 88%, rgba(125, 211, 252, 0.45) 100%);
+      text-decoration-color: rgba(3, 105, 161, 0.6);
+    }
+    mark.person-p3 {
+      background: linear-gradient(180deg, rgba(204, 251, 241, 0.35) 0%, rgba(153, 246, 228, 0.78) 20%, rgba(153, 246, 228, 0.82) 88%, rgba(94, 234, 212, 0.45) 100%);
+      text-decoration-color: rgba(15, 118, 110, 0.6);
+    }
+    mark.person-p4 {
+      background: linear-gradient(180deg, rgba(238, 242, 255, 0.4) 0%, rgba(224, 231, 255, 0.9) 20%, rgba(199, 210, 254, 0.8) 88%, rgba(199, 210, 254, 0.5) 100%);
+      text-decoration-color: rgba(67, 56, 202, 0.55);
+    }
+    .opt-btn {
+      transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    @page {
+      margin: 0.35in 0.3in;
+    }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .chapter-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; }
+      .chapter-card > div { padding-left: 0 !important; padding-right: 0 !important; }
+      .prose-story p { font-size: 9.2pt !important; line-height: 1.42 !important; }
+      table { font-size: 8.6pt !important; }
+      mark.person-hit { padding: 0 2px !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      mark.person-p1 { background: #fef08a !important; }
+      mark.person-p2 { background: #bae6fd !important; }
+      mark.person-p3 { background: #99f6e4 !important; }
+      mark.person-p4 { background: #e0e7ff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen">
+
+  <!-- Minimal Single-Row Sticky Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 text-slate-900 font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
+        <span>👤</span>
+        <span>Important People — 4 Phases</span>
+      </div>
+
+      <!-- 4 Priority Phase Tabs -->
+      <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold" role="tablist" aria-label="People Priority Phase">
+        <button type="button" id="tab-p1" onclick="setPhase(1)" class="px-2.5 py-1 rounded-md transition whitespace-nowrap">Phase 1</button>
+        <button type="button" id="tab-p2" onclick="setPhase(2)" class="px-2.5 py-1 rounded-md transition whitespace-nowrap">Phase 2</button>
+        <button type="button" id="tab-p3" onclick="setPhase(3)" class="px-2.5 py-1 rounded-md transition whitespace-nowrap">Phase 3</button>
+        <button type="button" id="tab-p4" onclick="setPhase(4)" class="px-2.5 py-1 rounded-md transition whitespace-nowrap">Phase 4</button>
+      </div>
+
+      <!-- Narrative / Test Mode Switch + Print -->
+      <div class="flex items-center gap-1.5 text-xs">
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 font-semibold">
+          <button type="button" id="mode-narrative" onclick="setMainMode('narrative')" class="px-2.5 py-1 rounded-md transition whitespace-nowrap">📖 Narrative</button>
+          <button type="button" id="mode-test" onclick="setMainMode('test')" class="px-2.5 py-1 rounded-md transition whitespace-nowrap">📝 Test</button>
+        </div>
+
+        <button
+          id="btn-print"
+          type="button"
+          onclick="window.print()"
+          class="p-1.5 rounded-md border border-slate-200 hover:bg-slate-100 text-slate-600 transition"
+          title="Print current phase people"
+          aria-label="Print"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-4 py-5">
+
+    <!-- NARRATIVE VIEW (PHASES 1–4) -->
+    <section id="view-narrative" class="space-y-4">
+      <p id="narrative-caption" class="no-print text-xs sm:text-sm text-slate-500 px-1"></p>
+
+      <div id="narrative-p1" class="space-y-4">
+      <article class="chapter-card bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-700">Phase 1 of 4 • #1 Highest Frequency (Surrey, B.C. Edition)</span>
+            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">24 Must-Know Leaders &amp; Icons — 2026 Civics + Top Exam Figures</h2>
+          </div>
+          <button type="button" onclick="jumpToPhaseTest(1)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition whitespace-nowrap">Test Phase 1 →</button>
+        </div>
+        <div class="p-4 sm:p-5 space-y-4 prose-story">
+          <p>
+            <strong>Your 2026 Federal, B.C. &amp; Surrey Officeholders:</strong> Canada's Head of State (and focus of the Oath of Citizenship) is <mark class="person-hit person-p1">King Charles III</mark>, represented at the federal level by Governor General <mark class="person-hit person-p1">Louise Arbour</mark> (sworn in June 2026). Canada's Head of Government is Prime Minister <mark class="person-hit person-p1">Mark Carney</mark> (Liberal Party), facing the Official Opposition Conservative Party (with <mark class="person-hit person-p1">Pierre Poilievre</mark> listed as leader / Andrew Scheer as interim House leader). In British Columbia, the King is represented by Lieutenant Governor <mark class="person-hit person-p1">Wendy Lisogar-Cocchia</mark>, and the Head of Government is Premier <mark class="person-hit person-p1">David Eby</mark> (BC NDP). Locally in Surrey, B.C., following the October 17, 2026 municipal election (sworn in Nov 2, 2026), <mark class="person-hit person-p1">Doug McCallum</mark> serves as Mayor of Surrey (succeeding Brenda Locke).
+          </p>
+          <p>
+            <strong>Explorers, Monarchs &amp; Builders of Canada:</strong> European exploration began with <mark class="person-hit person-p1">John Cabot</mark> mapping the East Coast in 1497, <mark class="person-hit person-p1">Jacques Cartier</mark> exploring the St. Lawrence River (1534–42) and hearing <em>"kanata,"</em> and <mark class="person-hit person-p1">Samuel de Champlain</mark> founding Acadia (1604) and Québec City (1608). Centuries later, <mark class="person-hit person-p1">Sir Louis-Hippolyte La Fontaine</mark> led the first responsible government in the Canadas (1849). Under <mark class="person-hit person-p1">Queen Victoria</mark>—who chose Ottawa as capital (1857) and reigned at Confederation (1867)—<mark class="person-hit person-p1">Sir John A. Macdonald</mark> became Canada's first Prime Minister ($10 bill, NWMP 1873), working with Quebec architect <mark class="person-hit person-p1">Sir George-Étienne Cartier</mark>. In the West, <mark class="person-hit person-p1">Louis Riel</mark> led the 1869–70 Fort Garry uprising and is remembered as the father of Manitoba, while <mark class="person-hit person-p1">Sir Wilfrid Laurier</mark> became the first French-Canadian Prime Minister ($5 bill). A century later, <mark class="person-hit person-p1">Queen Elizabeth II</mark> proclaimed our 1982 amended Constitution and Charter in Ottawa.
+          </p>
+          <p>
+            <strong>Wartime Heroes, Suffrage Pioneers &amp; Canadian Champions:</strong> In the War of 1812, British commander <mark class="person-hit person-p1">Major-General Sir Isaac Brock</mark> captured Detroit before falling at Queenston Heights, while <mark class="person-hit person-p1">Laura Secord</mark> walked 19 miles on foot to warn of an American attack. In WWI, <mark class="person-hit person-p1">General Sir Arthur Currie</mark> commanded the Canadian Corps and is known as Canada's greatest soldier. For women's rights, <mark class="person-hit person-p1">Dr. Emily Stowe</mark> (first female doctor in Canada) founded Canada's suffrage movement, and <mark class="person-hit person-p1">Agnes Macphail</mark> became the first woman elected MP (1921). In medicine and humanitarian courage, <mark class="person-hit person-p1">Sir Frederick Banting & Charles Best</mark> discovered insulin (saving 16 million lives), and British Columbian <mark class="person-hit person-p1">Terry Fox</mark> launched the 1980 <em>"Marathon of Hope"</em> for cancer research.
+          </p>
+        </div>
+      </article>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Quick-Scan People Roster (24 Entries)</h3>
+          <button type="button" onclick="jumpToPhaseTest(1)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition">Test Phase 1 →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <tbody>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">King Charles III</td><td class="py-1.5 text-slate-700 align-top">Head of State of Canada; hereditary Sovereign</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Louise Arbour</td><td class="py-1.5 text-slate-700 align-top">Governor General of Canada (2026; represents Sovereign federally)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Mark Carney</td><td class="py-1.5 text-slate-700 align-top">Prime Minister of Canada (2026; Head of Government, Liberal Party)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Pierre Poilievre</td><td class="py-1.5 text-slate-700 align-top">Federal Official Opposition leader (Conservative; Scheer interim House leader)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Wendy Lisogar-Cocchia</td><td class="py-1.5 text-slate-700 align-top">Lieutenant Governor of British Columbia (2026)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">David Eby</td><td class="py-1.5 text-slate-700 align-top">Premier of British Columbia (2026; BC NDP)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Doug McCallum</td><td class="py-1.5 text-slate-700 align-top">Mayor of Surrey, B.C. (elected Oct 2026, succeeding Brenda Locke)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">John Cabot</td><td class="py-1.5 text-slate-700 align-top">First European to map Canada's East Coast (1497)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Jacques Cartier</td><td class="py-1.5 text-slate-700 align-top">3 voyages (1534–42); explored St. Lawrence; heard 'kanata'</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Samuel de Champlain</td><td class="py-1.5 text-slate-700 align-top">Settled Acadia (1604) & built Québec City fortress (1608)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Sir John A. Macdonald</td><td class="py-1.5 text-slate-700 align-top">First Prime Minister (1867); founded NWMP (1873); $10 bill</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Sir George-Étienne Cartier</td><td class="py-1.5 text-slate-700 align-top">Montreal railway lawyer; key Quebec architect of Confederation</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Sir Louis-Hippolyte La Fontaine</td><td class="py-1.5 text-slate-700 align-top">First leader of a responsible government in the Canadas (1849)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Louis Riel</td><td class="py-1.5 text-slate-700 align-top">Led 1869–70 uprising at Fort Garry; Métis defender; father of Manitoba</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Sir Wilfrid Laurier</td><td class="py-1.5 text-slate-700 align-top">First French-Canadian PM since Confederation; $5 bill</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Major-General Sir Isaac Brock</td><td class="py-1.5 text-slate-700 align-top">War of 1812 commander; captured Detroit; killed at Queenston Heights</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Laura Secord</td><td class="py-1.5 text-slate-700 align-top">Walked 19 miles (1813) to warn of planned American attack</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">General Sir Arthur Currie</td><td class="py-1.5 text-slate-700 align-top">Commanded Canadian Corps in WWI; Canada's greatest soldier</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Dr. Emily Stowe</td><td class="py-1.5 text-slate-700 align-top">First female doctor in Canada; founded women's suffrage movement</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Agnes Macphail</td><td class="py-1.5 text-slate-700 align-top">First woman elected as Member of Parliament (1921)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Banting & Charles Best</td><td class="py-1.5 text-slate-700 align-top">Discovered insulin (saved 16 million lives worldwide)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Terry Fox</td><td class="py-1.5 text-slate-700 align-top">British Columbian who began 1980 'Marathon of Hope' for cancer research</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Queen Victoria</td><td class="py-1.5 text-slate-700 align-top">Chose Ottawa as capital (1857); Sovereign at Confederation (1867)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-amber-800 whitespace-nowrap align-top">Queen Elizabeth II</td><td class="py-1.5 text-slate-700 align-top">Proclaimed 1982 Constitution & Charter; Golden (2002) & Diamond (2012) Jubilees</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+</div>
+      <div id="narrative-p2" class="hidden space-y-4">
+      <article class="chapter-card bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sky-700">Phase 2 of 4 • Core Pass-Guarantee People</span>
+            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">24 Core Historical Leaders, Inventors &amp; National Icons</h2>
+          </div>
+          <button type="button" onclick="jumpToPhaseTest(2)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 transition whitespace-nowrap">Test Phase 2 →</button>
+        </div>
+        <div class="p-4 sm:p-5 space-y-4 prose-story">
+          <p>
+            <strong>Monarchs, Generals &amp; Early Builders:</strong> <mark class="person-hit person-p2">King Charles II</mark> chartered the Hudson's Bay Company (1670). At the 1759 Battle of the Plains of Abraham, rival commanders <mark class="person-hit person-p2">Brigadier James Wolfe & Marquis de Montcalm</mark> were both killed. Afterward, <mark class="person-hit person-p2">King George III</mark> issued the Royal Proclamation of 1763. Following the American Revolution, <mark class="person-hit person-p2">Chief Joseph Brant</mark> led Loyalist Mohawk Indians into Canada, while <mark class="person-hit person-p2">John Graves Simcoe</mark> founded York (Toronto) and moved Upper Canada toward abolishing slavery (1793). In the War of 1812, Shawnee <mark class="person-hit person-p2">Chief Tecumseh</mark> fought alongside the British and <mark class="person-hit person-p2">Charles de Salaberry</mark> turned back 4,000 Americans at Châteauguay (1813).
+          </p>
+          <p>
+            <strong>Confederation, Frontier, Suffrage &amp; War Poetry:</strong> After the 1837–38 Rebellions, <mark class="person-hit person-p2">Lord Durham</mark> recommended merging the Canadas with responsible government. In 1864, <mark class="person-hit person-p2">Sir Leonard Tilley</mark> suggested <em>"Dominion of Canada,"</em> <mark class="person-hit person-p2">Donald Smith (Lord Strathcona)</mark> drove the CPR last spike (1885), and <mark class="person-hit person-p2">Sir Sam Steele</mark> stood out as a great frontier hero and Mounted Policeman. During WWI, <mark class="person-hit person-p2">Lt.-Col. John McCrae</mark> wrote <em>"In Flanders Fields"</em> (1915), PM <mark class="person-hit person-p2">Sir Robert Borden</mark> granted women the federal vote (1917–18), and <mark class="person-hit person-p2">King George V</mark> set white and red as Canada's national colours (1921). Later, <mark class="person-hit person-p2">Thérèse Casgrain</mark> helped Quebec women win the vote (1940), and British Columbian <mark class="person-hit person-p2">Rick Hansen</mark> wheeled around the globe in 1985 for spinal cord research.
+          </p>
+          <p>
+            <strong>Canadian Inventors &amp; Sports Pioneers:</strong> Canadian innovators reshaped modern life: <mark class="person-hit person-p2">Alexander Graham Bell</mark> conceived the telephone, <mark class="person-hit person-p2">Sir Sandford Fleming</mark> invented standard time zones, <mark class="person-hit person-p2">Joseph-Armand Bombardier</mark> invented the snowmobile, McGill's <mark class="person-hit person-p2">Dr. Wilder Penfield</mark> pioneered brain surgery (<em>"the greatest living Canadian"</em>), and <mark class="person-hit person-p2">Dr. John A. Hopps</mark> invented the first cardiac pacemaker. In sports, <mark class="person-hit person-p2">James Naismith</mark> invented basketball (1891), Governor General <mark class="person-hit person-p2">Lord Stanley</mark> donated the Stanley Cup (1892), and 26th Governor General <mark class="person-hit person-p2">Adrienne Clarkson</mark> (first of Asian origin) established the Clarkson Cup (2005).
+          </p>
+        </div>
+      </article>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Quick-Scan People Roster (24 Entries)</h3>
+          <button type="button" onclick="jumpToPhaseTest(2)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 transition">Test Phase 2 →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <tbody>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">King Charles II</td><td class="py-1.5 text-slate-700 align-top">Granted Hudson's Bay Company exclusive trading rights (1670)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">King George III</td><td class="py-1.5 text-slate-700 align-top">Issued Royal Proclamation of 1763 (Aboriginal territorial rights)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">King George V</td><td class="py-1.5 text-slate-700 align-top">Assigned white & red national colours (1921); 'A mari usque ad mare'</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Wolfe & Montcalm</td><td class="py-1.5 text-slate-700 align-top">British & French commanders both killed at Plains of Abraham (1759)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Chief Joseph Brant</td><td class="py-1.5 text-slate-700 align-top">Led thousands of Loyalist Mohawk Indians into Canada</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">John Graves Simcoe</td><td class="py-1.5 text-slate-700 align-top">Founded York (Toronto); first move toward abolishing slavery (1793)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Chief Tecumseh</td><td class="py-1.5 text-slate-700 align-top">Shawnee leader who supported British forces in War of 1812</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Charles de Salaberry</td><td class="py-1.5 text-slate-700 align-top">Led 460 soldiers to repel 4,000 Americans at Châteauguay (1813)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Lord Durham</td><td class="py-1.5 text-slate-700 align-top">Recommended union of Upper & Lower Canada + responsible government</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Sir Leonard Tilley</td><td class="py-1.5 text-slate-700 align-top">New Brunswick Father of Confederation; suggested 'Dominion of Canada' (1864)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Donald Smith (Strathcona)</td><td class="py-1.5 text-slate-700 align-top">Financier who drove ceremonial CPR last spike (Nov 7, 1885)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Sir Sam Steele</td><td class="py-1.5 text-slate-700 align-top">Great frontier hero, Mounted Policeman, and soldier of the Queen</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Sir Robert Borden</td><td class="py-1.5 text-slate-700 align-top">Prime Minister whose government granted women federal vote (1917–18)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Thérèse Casgrain</td><td class="py-1.5 text-slate-700 align-top">Led women's suffrage efforts in Quebec (won in 1940)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Lt.-Col. John McCrae</td><td class="py-1.5 text-slate-700 align-top">Composed 1915 poem 'In Flanders Fields'</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Rick Hansen</td><td class="py-1.5 text-slate-700 align-top">British Columbian who circled globe in wheelchair (1985) for spinal research</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Alexander Graham Bell</td><td class="py-1.5 text-slate-700 align-top">Conceived idea of the telephone at his summer house in Canada</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Sir Sandford Fleming</td><td class="py-1.5 text-slate-700 align-top">Invented worldwide system of standard time zones</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Joseph-Armand Bombardier</td><td class="py-1.5 text-slate-700 align-top">Invented the snowmobile</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Dr. Wilder Penfield</td><td class="py-1.5 text-slate-700 align-top">Pioneering McGill brain surgeon ('greatest living Canadian')</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Dr. John A. Hopps</td><td class="py-1.5 text-slate-700 align-top">Invented the first cardiac pacemaker</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">James Naismith</td><td class="py-1.5 text-slate-700 align-top">Canadian who invented basketball (1891)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Lord Stanley</td><td class="py-1.5 text-slate-700 align-top">Governor General who donated the Stanley Cup (1892)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-sky-800 whitespace-nowrap align-top">Adrienne Clarkson</td><td class="py-1.5 text-slate-700 align-top">26th GG (first of Asian origin); established Clarkson Cup (2005)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+</div>
+      <div id="narrative-p3" class="hidden space-y-4">
+      <article class="chapter-card bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-teal-700">Phase 3 of 4 • Strong Core Trailblazers &amp; Culture</span>
+            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">24 Historical Trailblazers, Authors, Artists &amp; Modern Legends</h2>
+          </div>
+          <button type="button" onclick="jumpToPhaseTest(3)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 transition whitespace-nowrap">Test Phase 3 →</button>
+        </div>
+        <div class="p-4 sm:p-5 space-y-4 prose-story">
+          <p>
+            <strong>Colonial Heroes, Reformers &amp; Governors:</strong> In New France, <mark class="person-hit person-p3">Count Frontenac</mark> defied the English in 1690 (<em>"mouths of my cannons!"</em>) while <mark class="person-hit person-p3">Pierre Le Moyne, Sieur d'Iberville</mark> won victories from James Bay to the Caribbean. During the American Revolution, Governor <mark class="person-hit person-p3">Sir Guy Carleton (Lord Dorchester)</mark> defeated the 1775 invasion of Quebec and supervised the Loyalist migration. In 1848–49, <mark class="person-hit person-p3">Lord Elgin</mark> introduced responsible government alongside reformers <mark class="person-hit person-p3">Robert Baldwin & Joseph Howe</mark>. In 1853, anti-slavery activist <mark class="person-hit person-p3">Mary Ann Shadd Cary</mark> became Canada's first woman publisher, and in 1885 <mark class="person-hit person-p3">Gabriel Dumont</mark> led Métis forces. Later Governors General shaped national life: <mark class="person-hit person-p3">Lord Grey</mark> donated the Grey Cup (1909), and <mark class="person-hit person-p3">John Buchan (Lord Tweedsmuir)</mark> championed <em>"Unity in Diversity."</em>
+          </p>
+          <p>
+            <strong>Named Places, Literature &amp; Wartime Valour:</strong> <mark class="person-hit person-p3">Lucy Maud Montgomery</mark> wrote P.E.I.'s <em>Anne of Green Gables</em>; Alberta and Lake Louise were named after <mark class="person-hit person-p3">Princess Louise Caroline Alberta</mark>; Canada's highest mountain honours geologist <mark class="person-hit person-p3">Sir William Logan</mark>; <mark class="person-hit person-p3">Robert W. Service</mark> celebrated the Yukon Gold Rush in poetry; and Iqaluit was formerly named after 1576 Arctic explorer <mark class="person-hit person-p3">Martin Frobisher</mark>. In military bravery, WWI flying ace <mark class="person-hit person-p3">Captain Billy Bishop</mark> earned the Victoria Cross, and Trail, B.C. pilot <mark class="person-hit person-p3">Lieutenant Robert Hampton Gray</mark> became the last Canadian V.C. recipient (August 1945).
+          </p>
+          <p>
+            <strong>Arts, Music, Hockey &amp; Tech Pioneers:</strong> In visual arts, <mark class="person-hit person-p3">Emily Carr</mark> painted B.C.'s West Coast forests and Indigenous artifacts, <mark class="person-hit person-p3">Tom Thomson</mark> painted <em>The Jack Pine</em>, <mark class="person-hit person-p3">Kenojuak Ashevak</mark> pioneered modern Inuit prints and carvings, and Haida artist <mark class="person-hit person-p3">Bill Reid</mark> is pictured carving a totem pole. Jazz legend <mark class="person-hit person-p3">Oscar Peterson</mark> received the Order of Canada (1973), hockey icons <mark class="person-hit person-p3">Wayne Gretzky</mark> (Edmonton Oilers) and <mark class="person-hit person-p3">Paul Henderson</mark> (1972 Summit Series) thrilled fans, and RIM founders <mark class="person-hit person-p3">Mike Lazaridis & Jim Balsillie</mark> invented the BlackBerry.
+          </p>
+        </div>
+      </article>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Quick-Scan People Roster (24 Entries)</h3>
+          <button type="button" onclick="jumpToPhaseTest(3)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 transition">Test Phase 3 →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <tbody>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Mary Ann Shadd Cary</td><td class="py-1.5 text-slate-700 align-top">Anti-slavery activist; first woman publisher in Canada (1853)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Count Frontenac</td><td class="py-1.5 text-slate-700 align-top">Refused to surrender Quebec (1690): 'mouths of my cannons!'</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Pierre Le Moyne (d'Iberville)</td><td class="py-1.5 text-slate-700 align-top">New France military hero; victories from James Bay to Caribbean</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Sir Guy Carleton</td><td class="py-1.5 text-slate-700 align-top">Governor of Quebec; defeated 1775 invasion; oversaw Loyalists</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Lord Elgin</td><td class="py-1.5 text-slate-700 align-top">Governor who introduced responsible government in United Canada (1848–49)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Robert Baldwin & Joseph Howe</td><td class="py-1.5 text-slate-700 align-top">Democratic reformers in Upper Canada (Baldwin) & Nova Scotia (Howe)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Gabriel Dumont</td><td class="py-1.5 text-slate-700 align-top">Greatest military leader of the Métis (1885)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Lord Grey</td><td class="py-1.5 text-slate-700 align-top">Governor General who donated the Grey Cup (1909)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">John Buchan (Tweedsmuir)</td><td class="py-1.5 text-slate-700 align-top">15th GG (1935–40); championed 'Unity in Diversity'</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Lucy Maud Montgomery</td><td class="py-1.5 text-slate-700 align-top">Author of Anne of Green Gables (P.E.I.)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Princess Louise Caroline Alberta</td><td class="py-1.5 text-slate-700 align-top">Queen Victoria's 4th daughter; Alberta & Lake Louise named after her</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Sir William Logan</td><td class="py-1.5 text-slate-700 align-top">Geologist (Geological Survey of Canada); Mount Logan named after him</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Robert W. Service</td><td class="py-1.5 text-slate-700 align-top">Poet who celebrated the 1890s Yukon Gold Rush</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Martin Frobisher</td><td class="py-1.5 text-slate-700 align-top">1576 English Arctic explorer (Frobisher Bay, now Iqaluit)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Lt. Robert Hampton Gray</td><td class="py-1.5 text-slate-700 align-top">Trail, B.C. navy pilot (Aug 1945); last Canadian Victoria Cross</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Captain Billy Bishop</td><td class="py-1.5 text-slate-700 align-top">Owen Sound, ON; WWI flying ace & Victoria Cross recipient</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Emily Carr</td><td class="py-1.5 text-slate-700 align-top">Painted B.C. West Coast forests & Aboriginal artifacts</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Tom Thomson</td><td class="py-1.5 text-slate-700 align-top">Painted The Jack Pine (wilderness landscape tradition)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Kenojuak Ashevak</td><td class="py-1.5 text-slate-700 align-top">Pioneered modern Inuit etchings, prints & soapstone sculptures</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Bill Reid</td><td class="py-1.5 text-slate-700 align-top">Haida artist pictured carving a totem pole (Page 10)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Oscar Peterson</td><td class="py-1.5 text-slate-700 align-top">Celebrated jazz pianist & composer (Order of Canada, 1973)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Wayne Gretzky</td><td class="py-1.5 text-slate-700 align-top">Hockey legend; Edmonton Oilers (1979–1988)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Paul Henderson</td><td class="py-1.5 text-slate-700 align-top">Scored winning goal in 1972 Summit Series ('heard around the world')</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-teal-800 whitespace-nowrap align-top">Lazaridis & Jim Balsillie</td><td class="py-1.5 text-slate-700 align-top">Research In Motion (RIM) co-founders; invented the BlackBerry</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+</div>
+      <div id="narrative-p4" class="hidden space-y-4">
+      <article class="chapter-card bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-700">Phase 4 of 4 • Full Booklet Deep-Dive Mastery</span>
+            <h2 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">24 Sidebar, V.C., Sports, Arts &amp; Nobel Science Figures (19–20/20)</h2>
+          </div>
+          <button type="button" onclick="jumpToPhaseTest(4)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 transition whitespace-nowrap">Test Phase 4 →</button>
+        </div>
+        <div class="p-4 sm:p-5 space-y-4 prose-story">
+          <p>
+            <strong>Colonial, 1812 &amp; Confederation Supporting Figures:</strong> Cartier sailed for <mark class="person-hit person-p4">King Francis I of France</mark>; <mark class="person-hit person-p4">Pierre de Monts</mark> partnered with Champlain in 1604; and <mark class="person-hit person-p4">Jean Talon & Bishop Laval</mark> helped build New France's empire. In 1813, Laura Secord warned <mark class="person-hit person-p4">Lt. James FitzGibbon</mark>; in 1814, <mark class="person-hit person-p4">Major-General Robert Ross</mark> burned Washington's White House and the <mark class="person-hit person-p4">Duke of Wellington</mark> chose Bytown for the Rideau Canal. Reformer <mark class="person-hit person-p4">Sir Étienne-Paschal Taché</mark> became a Father of Confederation. In WWII memory, <mark class="person-hit person-p4">Dr. Phil Edwards</mark> combined Olympic bronze medals, McGill medicine, and Army service, while war artist <mark class="person-hit person-p4">Orville Fisher</mark> painted D-Day. Booklet Governors General include 28th GG <mark class="person-hit person-p4">David Johnston</mark> (Page 29) and 20th GG <mark class="person-hit person-p4">Roland Michener</mark> (alongside 18th GG Vincent Massey).
+          </p>
+          <p>
+            <strong>Four Additional Victoria Cross Heroes (Page 41):</strong> Toronto-born <mark class="person-hit person-p4">Lt. Alexander Roberts Dunn</mark> was the first Canadian V.C. recipient (Charge of the Light Brigade, 1854); Nova Scotia's <mark class="person-hit person-p4">Able Seaman William Hall</mark> was the first Black man to win the V.C. (1857); Ukrainian-born <mark class="person-hit person-p4">Corporal Filip Konowal</mark> (Hill 70, 1917) was the first Canadian Corps recipient born outside the British Empire; and Quebec's <mark class="person-hit person-p4">Captain Paul Triquet</mark> won the V.C. at Casa Berardi, Italy (1943).
+          </p>
+          <p>
+            <strong>Olympians, Modern Arts, Thinkers &amp; Nobel Scientists:</strong> Page 13 spotlights swimmer/activist <mark class="person-hit person-p4">Mark Tewksbury</mark> and Black Loyalist descendant <mark class="person-hit person-p4">Marjorie Turner-Bailey</mark>; sporting champions include Paralympian <mark class="person-hit person-p4">Chantal Petitclerc</mark>, 1996 sprinter <mark class="person-hit person-p4">Donovan Bailey</mark>, and 2002 speed skater <mark class="person-hit person-p4">Catriona Le May Doan</mark>. In arts and thought: <mark class="person-hit person-p4">Jean-Paul Riopelle</mark> led Quebec's <em>Les Automatistes</em>, <mark class="person-hit person-p4">Glenn Gould</mark> was a renowned concert pianist, and <mark class="person-hit person-p4">Marshall McLuhan & Harold Innis</mark> were pioneering communications thinkers. In science: <mark class="person-hit person-p4">Reginald Fessenden</mark> sent the first wireless voice message, <mark class="person-hit person-p4">Matthew Evans & Henry Woodward</mark> invented the electric light bulb, and Canadian Nobel Prize scientists include Gerhard Herzberg, John Polanyi, Sidney Altman, Richard E. Taylor, Michael Smith, and Bertram Brockhouse.
+          </p>
+        </div>
+      </article>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Quick-Scan People Roster (24 Entries)</h3>
+          <button type="button" onclick="jumpToPhaseTest(4)" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 transition">Test Phase 4 →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <tbody>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">King Francis I of France</td><td class="py-1.5 text-slate-700 align-top">Monarch who commissioned Jacques Cartier's 1534–42 voyages</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Pierre de Monts</td><td class="py-1.5 text-slate-700 align-top">Co-founded 1604 Acadia settlement with Samuel de Champlain</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Jean Talon & Bishop Laval</td><td class="py-1.5 text-slate-700 align-top">Built the French Empire in North America alongside Frontenac</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Lt. James FitzGibbon</td><td class="py-1.5 text-slate-700 align-top">British officer warned by Laura Secord (Battle of Beaver Dams, 1813)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Major-General Robert Ross</td><td class="py-1.5 text-slate-700 align-top">Burned White House in 1814 in retaliation for York</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Duke of Wellington</td><td class="py-1.5 text-slate-700 align-top">Sent soldiers to defend Canada (1814); chose Bytown for Rideau Canal</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Sir Étienne-Paschal Taché</td><td class="py-1.5 text-slate-700 align-top">Reformer who became a Father of Confederation</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Dr. Phil Edwards</td><td class="py-1.5 text-slate-700 align-top">Olympic bronze medallist (1928/32/36), McGill doctor & WWII captain</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Orville Fisher</td><td class="py-1.5 text-slate-700 align-top">Canadian war artist who painted D-Day on Juno Beach</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">David Johnston</td><td class="py-1.5 text-slate-700 align-top">28th Governor General (pictured with grandchildren on Page 29)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Roland Michener & Massey</td><td class="py-1.5 text-slate-700 align-top">20th GG (presented Order of Canada to Peterson) & 18th GG</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Lt. Alexander Roberts Dunn</td><td class="py-1.5 text-slate-700 align-top">First Canadian awarded Victoria Cross (Balaclava, 1854)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Able Seaman William Hall</td><td class="py-1.5 text-slate-700 align-top">First Black man awarded Victoria Cross (Lucknow, 1857; Nova Scotia)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Corporal Filip Konowal</td><td class="py-1.5 text-slate-700 align-top">Ukrainian-born; Hill 70 (1917); first non-Empire-born Canadian Corps V.C.</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Captain Paul Triquet</td><td class="py-1.5 text-slate-700 align-top">Cabano, QC; WWII Victoria Cross at Casa Berardi, Italy (1943)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Mark Tewksbury</td><td class="py-1.5 text-slate-700 align-top">Olympic gold medallist swimmer & gay rights activist (Page 13)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Marjorie Turner-Bailey</td><td class="py-1.5 text-slate-700 align-top">Nova Scotia Olympian & descendant of Black Loyalists (Page 13)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Chantal Petitclerc</td><td class="py-1.5 text-slate-700 align-top">World-champion wheelchair racer & Paralympic gold medallist</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Donovan Bailey</td><td class="py-1.5 text-slate-700 align-top">World-record sprinter & double Olympic gold medallist (1996)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Catriona Le May Doan</td><td class="py-1.5 text-slate-700 align-top">2002 Winter Olympics speed-skating gold medallist</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Jean-Paul Riopelle</td><td class="py-1.5 text-slate-700 align-top">Lead painter of 1950s Quebec abstract pioneers Les Automatistes</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Glenn Gould</td><td class="py-1.5 text-slate-700 align-top">World-renowned Canadian classical concert pianist</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">McLuhan & Harold Innis</td><td class="py-1.5 text-slate-700 align-top">Pioneering Canadian communications thinkers</td></tr>
+<tr class="border-t border-slate-100"><td class="py-1.5 pr-3 font-extrabold text-indigo-800 whitespace-nowrap align-top">Fessenden, Evans/Woodward & Nobels</td><td class="py-1.5 text-slate-700 align-top">Radio (Fessenden), light bulb (Evans/Woodward) & 6 Nobel scientists</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+</div>
+    </section>
+
+    <!-- TEST VIEW -->
+    <section id="view-test" class="hidden max-w-4xl mx-auto">
+
+      <!-- Phase Test Launcher -->
+      <div id="test-home" class="space-y-5">
+        <div>
+          <div id="test-phase-badge" class="text-[11px] font-bold uppercase tracking-widest"></div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">Important People Practice Tests (Surrey, B.C.)</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Ordered strictly by exam frequency — master Phase 1 (2026 Federal/B.C./Surrey leaders + top icons) first, then move up through Phases 2–4.</p>
+        </div>
+
+        <div id="phase-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+          <button type="button" onclick="startQuiz('all', false)" class="text-left bg-white hover:border-slate-400 border border-slate-200 rounded-2xl p-4 transition flex items-center justify-between gap-3 shadow-2xs">
+            <div>
+              <div class="text-sm font-bold text-slate-900">All 4 Phases Combined (96 People)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Complete drill across every named person in Discover Canada + Surrey/B.C.</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 whitespace-nowrap">Start →</span>
+          </button>
+
+          <button type="button" onclick="startQuiz('mock20', true)" class="text-left bg-white hover:border-slate-400 border border-slate-200 rounded-2xl p-4 transition flex items-center justify-between gap-3 shadow-2xs">
+            <div>
+              <div class="text-sm font-bold text-slate-900">20-Person Random Speed Test</div>
+              <div class="text-xs text-slate-500 mt-0.5">Random 20 people across all 4 phases (Pass: 15/20)</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 whitespace-nowrap">20 Qs →</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 pt-1 px-1">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input id="opt-shuffle-q" type="checkbox" class="rounded border-slate-300" checked>
+            <span>Shuffle question order</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input id="opt-shuffle-o" type="checkbox" class="rounded border-slate-300">
+            <span>Shuffle answer options</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input id="opt-auto-check" type="checkbox" class="rounded border-slate-300">
+            <span>Check immediately on click</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Active Quiz Screen -->
+      <div id="test-quiz" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <div>
+            <div id="quiz-kicker" class="text-[11px] font-bold uppercase tracking-widest"></div>
+            <h2 id="quiz-title" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight"></h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="quiz-live-score" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">0 / 0 selected</span>
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 font-semibold">
+              <button type="button" id="qmode-list" onclick="setQuizViewMode('list')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition">All List</button>
+              <button type="button" id="qmode-card" onclick="setQuizViewMode('card')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">1-by-1</button>
+            </div>
+            <button type="button" id="btn-check-all-top" onclick="checkAllAnswered()" class="px-3 py-1.5 rounded-lg text-white font-bold transition shadow-2xs">Check All</button>
+            <button type="button" onclick="resetCurrentQuiz()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 font-semibold transition">Reset</button>
+            <button type="button" onclick="showTestHome()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold transition">← All Phases</button>
+          </div>
+        </div>
+
+        <div id="result-banner" class="hidden rounded-2xl border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div id="result-headline" class="text-base sm:text-lg font-extrabold"></div>
+            <div id="result-detail" class="text-xs sm:text-sm mt-0.5"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" id="btn-retry-missed" onclick="retryMissed()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold transition">Retry Missed Only</button>
+            <button type="button" onclick="resetCurrentQuiz()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold transition">Try Again</button>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-4"></div>
+
+        <div id="list-bottom-bar" class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-6">
+          <button type="button" onclick="showTestHome()" class="text-xs font-semibold text-slate-500 hover:text-slate-900 transition">← Back to all 4 phases</button>
+          <button type="button" id="btn-check-all-bottom" onclick="checkAllAnswered()" class="px-4 py-2 rounded-xl text-white text-sm font-bold transition shadow-xs">Check All Answers</button>
+        </div>
+
+        <div id="card-nav-bar" class="hidden flex items-center justify-between gap-3 pt-1 pb-6">
+          <button type="button" id="btn-prev" onclick="moveCard(-1)" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 disabled:opacity-40 transition">← Previous</button>
+          <span id="card-progress" class="text-xs font-semibold text-slate-500"></span>
+          <button type="button" id="btn-next" onclick="moveCard(1)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white disabled:opacity-40 transition">Next →</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const PHASE_META = {"1": {"name": "Phase 1 — Highest Frequency", "target": "24 Must-Know People (Surrey, B.C.)", "accent": "amber", "desc": "Your 2026 Federal, B.C. & Surrey leaders plus the top historical icons tested most often."}, "2": {"name": "Phase 2 — Core Pass People", "target": "24 Pass-Guarantee People", "accent": "sky", "desc": "24 core monarchs, generals, Confederation builders, suffrage leaders, inventors & sports icons."}, "3": {"name": "Phase 3 — Strong Trailblazers", "target": "24 Pioneers, Artists & Icons", "accent": "teal", "desc": "24 historical trailblazers, named-place figures, authors, visual artists, V.C. heroes & tech pioneers."}, "4": {"name": "Phase 4 — Booklet Mastery", "target": "24 Deep-Dive Booklet Figures", "accent": "indigo", "desc": "24 remaining sidebar, V.C., Olympian, Governor General, arts & Nobel science figures."}};
+    const PHASE_QS = {"1": [{"id": "p1_01", "phase": 1, "q": "Who is Canada's Head of State and the person to whom Canadians profess loyalty in the Oath of Citizenship?", "opts": ["Chief Justice of the Supreme Court", "Governor General Louise Arbour", "Prime Minister Mark Carney", "His Majesty King Charles III"], "ans": 3, "exp": "Canada is a constitutional monarchy; our hereditary Head of State is King Charles III."}, {"id": "p1_02", "phase": 1, "q": "Who represents the King at the federal level as Governor General of Canada (2026)?", "opts": ["Adrienne Clarkson", "David Johnston", "Louise Arbour", "Wendy Lisogar-Cocchia"], "ans": 2, "exp": "Louise Arbour was sworn in as Governor General of Canada in June 2026."}, {"id": "p1_03", "phase": 1, "q": "Who is Canada's federal Head of Government (Prime Minister) in 2026?", "opts": ["Pierre Poilievre (Conservative Party)", "Mark Carney (Liberal Party)", "Louise Arbour", "David Eby (NDP)"], "ans": 1, "exp": "Mark Carney is Prime Minister of Canada and leader of the governing Liberal Party."}, {"id": "p1_04", "phase": 1, "q": "Who is listed in the RPL key as the leader of the Federal Official Opposition Party (Conservative Party)?", "opts": ["Sir John A. Macdonald", "Pierre Poilievre", "David Eby", "Mark Carney"], "ans": 1, "exp": "The Conservative Party is Canada's Official Opposition (with Pierre Poilievre as leader / Andrew Scheer noted as interim House leader in RPL)."}, {"id": "p1_05", "phase": 1, "q": "Who represents the Sovereign in British Columbia as the provincial Lieutenant Governor (2026)?", "opts": ["David Eby", "Adrienne Clarkson", "Louise Arbour", "Wendy Lisogar-Cocchia"], "ans": 3, "exp": "Wendy Lisogar-Cocchia serves as the Lieutenant Governor of British Columbia."}, {"id": "p1_06", "phase": 1, "q": "Who is the Head of Government (Premier) of British Columbia in 2026?", "opts": ["Doug McCallum", "Wendy Lisogar-Cocchia", "Mark Carney", "David Eby (BC NDP)"], "ans": 3, "exp": "David Eby is the Premier of British Columbia, leading the governing BC New Democratic Party."}, {"id": "p1_07", "phase": 1, "q": "Following the October 17, 2026 municipal election (sworn in Nov 2, 2026), who serves as Mayor of Surrey, B.C.?", "opts": ["Wendy Lisogar-Cocchia", "David Eby", "Malcolm Brodie", "Doug McCallum (succeeding Brenda Locke)"], "ans": 3, "exp": "Doug McCallum was elected Mayor of Surrey in October 2026, succeeding Brenda Locke."}, {"id": "p1_08", "phase": 1, "q": "Who was the Italian immigrant to England who became the first European to draw a map of Canada's East Coast in 1497?", "opts": ["Jacques Cartier", "Martin Frobisher", "Samuel de Champlain", "John Cabot"], "ans": 3, "exp": "John Cabot landed on Newfoundland or Cape Breton Island in 1497 and mapped the East Coast."}, {"id": "p1_09", "phase": 1, "q": "Who made three voyages for France (1534–1542), explored the St. Lawrence River, and heard the Iroquoian word 'kanata'?", "opts": ["Jacques Cartier", "Count Frontenac", "Samuel de Champlain", "John Cabot"], "ans": 0, "exp": "Jacques Cartier explored the St. Lawrence River between 1534 and 1542 for King Francis I."}, {"id": "p1_10", "phase": 1, "q": "Who established the first European settlement north of Florida in 1604 (with Pierre de Monts) and built a fortress at Québec City in 1608?", "opts": ["Jean Talon", "Jacques Cartier", "Pierre Le Moyne", "Samuel de Champlain"], "ans": 3, "exp": "Samuel de Champlain founded Port-Royal (1604) and Québec City (1608)."}, {"id": "p1_11", "phase": 1, "q": "Who became Canada's first Prime Minister in 1867, established the NWMP (1873), and appears on the $10 bill?", "opts": ["Sir Wilfrid Laurier", "Sir George-Étienne Cartier", "Sir John A. Macdonald", "Sir Louis-Hippolyte La Fontaine"], "ans": 2, "exp": "Sir John A. Macdonald (honoured Jan 11) was Canada's first Prime Minister and a key Father of Confederation."}, {"id": "p1_12", "phase": 1, "q": "Who was the railway lawyer from Montreal who served as the key Quebec architect of Confederation?", "opts": ["Sir Wilfrid Laurier", "Sir George-Étienne Cartier", "Sir Louis-Hippolyte La Fontaine", "Sir Leonard Tilley"], "ans": 1, "exp": "Sir George-Étienne Cartier led Quebec into Confederation alongside Macdonald."}, {"id": "p1_13", "phase": 1, "q": "Who was a champion of democracy and French language rights and became the first leader of a responsible government in the Canadas in 1849?", "opts": ["Sir Louis-Hippolyte La Fontaine", "Sir George-Étienne Cartier", "Lord Durham", "Sir Wilfrid Laurier"], "ans": 0, "exp": "Sir Louis-Hippolyte La Fontaine led the first responsible government in the Canadas in 1849."}, {"id": "p1_14", "phase": 1, "q": "Who led the 1869–70 Red River armed uprising, seized Fort Garry, and is considered the father of Manitoba?", "opts": ["Gabriel Dumont", "Sir Sam Steele", "Chief Tecumseh", "Louis Riel"], "ans": 3, "exp": "Louis Riel defended Métis rights, led the 1869–70 uprising at Fort Garry, and is seen as the father of Manitoba."}, {"id": "p1_15", "phase": 1, "q": "Who became the first French-Canadian Prime Minister since Confederation and appears on the $5 bill?", "opts": ["Sir Louis-Hippolyte La Fontaine", "Sir John A. Macdonald", "Sir George-Étienne Cartier", "Sir Wilfrid Laurier"], "ans": 3, "exp": "Sir Wilfrid Laurier encouraged Western immigration, is pictured on the $5 bill, and is honoured on Nov 20."}, {"id": "p1_16", "phase": 1, "q": "Which War of 1812 British commander captured Detroit in July 1812 before being killed defending Queenston Heights?", "opts": ["Lieutenant-Colonel Charles de Salaberry", "Major-General Sir Isaac Brock", "Major-General Robert Ross", "General Sir Arthur Currie"], "ans": 1, "exp": "Sir Isaac Brock captured Detroit and fell heroically at Queenston Heights in 1812."}, {"id": "p1_17", "phase": 1, "q": "Which War of 1812 heroine walked 19 miles (30 km) on foot in 1813 to warn of a planned American attack?", "opts": ["Mary Ann Shadd Cary", "Dr. Emily Stowe", "Agnes Macphail", "Laura Secord"], "ans": 3, "exp": "Laura Secord walked 19 miles to warn Lt. James FitzGibbon, helping win the Battle of Beaver Dams."}, {"id": "p1_18", "phase": 1, "q": "Who commanded the Canadian Corps in the First World War (including Vimy Ridge) and is known as Canada's greatest soldier?", "opts": ["Major-General Sir Sam Steele", "General Sir Arthur Currie", "Major-General Sir Isaac Brock", "Captain Billy Bishop"], "ans": 1, "exp": "General Sir Arthur Currie commanded the Canadian Corps in WWI and is remembered as Canada's greatest soldier."}, {"id": "p1_19", "phase": 1, "q": "Who was the first Canadian woman to practise medicine in Canada and founded the women's suffrage movement here?", "opts": ["Dr. Emily Stowe", "Agnes Macphail", "Thérèse Casgrain", "Mary Ann Shadd Cary"], "ans": 0, "exp": "Dr. Emily Stowe pioneered women's medicine and launched Canada's women's suffrage movement."}, {"id": "p1_20", "phase": 1, "q": "Who was the farmer and teacher who became the first woman elected as a Member of Parliament in 1921?", "opts": ["Adrienne Clarkson", "Agnes Macphail", "Dr. Emily Stowe", "Thérèse Casgrain"], "ans": 1, "exp": "Agnes Macphail became Canada's first female Member of Parliament in 1921."}, {"id": "p1_21", "phase": 1, "q": "Which two Canadian researchers discovered insulin, a hormone that has saved 16 million lives worldwide?", "opts": ["Mike Lazaridis and Jim Balsillie", "Alexander Graham Bell and Sir Sandford Fleming", "Dr. Wilder Penfield and Dr. John A. Hopps", "Sir Frederick Banting and Charles Best"], "ans": 3, "exp": "Sir Frederick Banting of Toronto and Charles Best discovered insulin to treat diabetes."}, {"id": "p1_22", "phase": 1, "q": "Which British Columbian who lost his right leg to cancer at age 18 began the 1980 'Marathon of Hope' cross-country run?", "opts": ["Donovan Bailey", "Wayne Gretzky", "Terry Fox", "Rick Hansen"], "ans": 2, "exp": "Terry Fox began his cross-country 'Marathon of Hope' in 1980 to raise money for cancer research."}, {"id": "p1_23", "phase": 1, "q": "Which monarch chose Ottawa as the national capital in 1857 and reigned during Confederation in 1867?", "opts": ["Queen Victoria", "Queen Elizabeth II", "King George III", "King George V"], "ans": 0, "exp": "Queen Victoria chose Ottawa in 1857, reigned at Confederation (1867), and is celebrated on Victoria Day."}, {"id": "p1_24", "phase": 1, "q": "Which monarch proclaimed Canada's amended Constitution and Charter of Rights and Freedoms in Ottawa in 1982?", "opts": ["King George V", "Queen Victoria", "Queen Elizabeth II", "King Charles III"], "ans": 2, "exp": "Queen Elizabeth II proclaimed the 1982 Constitution in Ottawa and celebrated her Golden (2002) and Diamond (2012) Jubilees."}], "2": [{"id": "p2_01", "phase": 2, "q": "Which English monarch granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670?", "opts": ["King George V", "King Charles II", "King Francis I", "King George III"], "ans": 1, "exp": "King Charles II of England chartered the Hudson's Bay Company in 1670."}, {"id": "p2_02", "phase": 2, "q": "Which British monarch issued the Royal Proclamation of 1763 guaranteeing Aboriginal territorial rights?", "opts": ["King George V", "King George III", "Queen Victoria", "King Charles II"], "ans": 1, "exp": "King George III issued the Royal Proclamation of 1763, establishing the basis for negotiating treaties."}, {"id": "p2_03", "phase": 2, "q": "Which monarch assigned white and red as Canada's official national colours in 1921 and inscribed 'A mari usque ad mare'?", "opts": ["King George V", "King George III", "King Charles II", "Queen Victoria"], "ans": 0, "exp": "King George V set Canada's national colours (1921) and inscribed the national motto on the Coat of Arms."}, {"id": "p2_04", "phase": 2, "q": "Which two opposing army commanders were both killed at the 1759 Battle of the Plains of Abraham?", "opts": ["Lord Durham and Lord Elgin", "Brigadier James Wolfe and the Marquis de Montcalm", "Sir Isaac Brock and Chief Tecumseh", "Count Frontenac and Pierre Le Moyne"], "ans": 1, "exp": "Both British Brigadier James Wolfe and French Marquis de Montcalm died in battle in 1759."}, {"id": "p2_05", "phase": 2, "q": "Who led thousands of Loyalist Mohawk Indians into Canada after the American Revolution?", "opts": ["Louis Riel", "Chief Joseph Brant", "Gabriel Dumont", "Chief Tecumseh"], "ans": 1, "exp": "Chief Joseph Brant led Loyalist Mohawk Indians northward into Canada."}, {"id": "p2_06", "phase": 2, "q": "Who was Upper Canada's first Lieutenant Governor, founded York (now Toronto), and led Upper Canada toward abolishing slavery in 1793?", "opts": ["Sir John A. Macdonald", "Lieutenant-Colonel John Graves Simcoe", "Lord Durham", "Governor Sir Guy Carleton"], "ans": 1, "exp": "John Graves Simcoe founded York (Toronto) and passed the 1793 anti-slavery act in Upper Canada."}, {"id": "p2_07", "phase": 2, "q": "Which Shawnee leader supported British forces during the War of 1812 before falling in battle?", "opts": ["Chief Tecumseh", "Gabriel Dumont", "Chief Joseph Brant", "Louis Riel"], "ans": 0, "exp": "Shawnee Chief Tecumseh allied with British forces and Sir Isaac Brock in the War of 1812."}, {"id": "p2_08", "phase": 2, "q": "Who led 460 soldiers (mostly French Canadiens) to turn back 4,000 American invaders at Châteauguay in 1813?", "opts": ["Major-General Robert Ross", "Lieutenant-Colonel Charles de Salaberry", "Lieutenant James FitzGibbon", "Major-General Sir Isaac Brock"], "ans": 1, "exp": "Charles de Salaberry repelled a much larger American force south of Montreal in 1813."}, {"id": "p2_09", "phase": 2, "q": "Who recommended in his report after the 1837–38 Rebellions that Upper and Lower Canada be merged and given responsible government?", "opts": ["Lord Durham", "Lord Grey", "Lord Elgin", "Lord Stanley"], "ans": 0, "exp": "Lord Durham's Report led to the 1840 Act of Union and responsible government."}, {"id": "p2_10", "phase": 2, "q": "Which Father of Confederation from New Brunswick suggested the term 'Dominion of Canada' in 1864 (inspired by Psalm 72)?", "opts": ["Sir George-Étienne Cartier", "Sir Étienne-Paschal Taché", "Sir Leonard Tilley", "Sir John A. Macdonald"], "ans": 2, "exp": "Sir Leonard Tilley suggested 'Dominion of Canada' from Psalm 72 ('dominion from sea to sea')."}, {"id": "p2_11", "phase": 2, "q": "Which financier drove the ceremonial last spike of the Canadian Pacific Railway on November 7, 1885?", "opts": ["Donald Smith (Lord Strathcona)", "Sir Sandford Fleming", "Sir George-Étienne Cartier", "Sir John A. Macdonald"], "ans": 0, "exp": "Donald Smith (Lord Strathcona) drove the last spike completing the CPR in 1885."}, {"id": "p2_12", "phase": 2, "q": "Who is celebrated in Discover Canada as a great frontier hero, Mounted Policeman, and soldier of the Queen?", "opts": ["General Sir Arthur Currie", "Major-General Sir Sam Steele", "Captain Billy Bishop", "Major-General Sir Isaac Brock"], "ans": 1, "exp": "Sir Sam Steele was a famed NWMP officer, frontier hero, and soldier."}, {"id": "p2_13", "phase": 2, "q": "Which Prime Minister's federal government gave women the right to vote in federal elections in 1917–1918?", "opts": ["Sir Robert Borden", "Sir John A. Macdonald", "Lord Elgin", "Sir Wilfrid Laurier"], "ans": 0, "exp": "PM Sir Robert Borden's government granted the federal vote to women in 1917 (nurses/wartime relatives) and 1918."}, {"id": "p2_14", "phase": 2, "q": "Following whose work did Quebec grant women the right to vote in 1940?", "opts": ["Thérèse Casgrain", "Dr. Emily Stowe", "Mary Ann Shadd Cary", "Agnes Macphail"], "ans": 0, "exp": "Thérèse Casgrain championed women's suffrage in Quebec, achieved in 1940."}, {"id": "p2_15", "phase": 2, "q": "Who composed the famous 1915 Remembrance Day poem 'In Flanders Fields'?", "opts": ["Robert W. Service", "Stephen Leacock", "Lieutenant-Colonel John McCrae", "John Buchan"], "ans": 2, "exp": "Doctor and soldier Lt.-Col. John McCrae wrote 'In Flanders Fields' in 1915."}, {"id": "p2_16", "phase": 2, "q": "Which British Columbian circled the globe in a wheelchair in 1985 to raise funds for spinal cord research?", "opts": ["Donovan Bailey", "Terry Fox", "Chantal Petitclerc", "Rick Hansen"], "ans": 3, "exp": "Fellow British Columbian Rick Hansen circled the globe in 1985 for spinal cord research."}, {"id": "p2_17", "phase": 2, "q": "Who hit upon the idea of the telephone at his summer house in Canada?", "opts": ["Alexander Graham Bell", "Sir Sandford Fleming", "Reginald Fessenden", "Thomas Edison"], "ans": 0, "exp": "Alexander Graham Bell conceived the idea of the telephone at his Canadian summer house."}, {"id": "p2_18", "phase": 2, "q": "Who invented the worldwide system of standard time zones?", "opts": ["Sir Sandford Fleming", "Joseph-Armand Bombardier", "Alexander Graham Bell", "Sir William Logan"], "ans": 0, "exp": "Sir Sandford Fleming invented standard time zones."}, {"id": "p2_19", "phase": 2, "q": "Who invented the snowmobile (a light-weight winter vehicle)?", "opts": ["Joseph-Armand Bombardier", "Reginald Fessenden", "Sir Sandford Fleming", "Dr. John A. Hopps"], "ans": 0, "exp": "Quebec inventor Joseph-Armand Bombardier invented the snowmobile."}, {"id": "p2_20", "phase": 2, "q": "Who was the pioneering brain surgeon at McGill University in Montreal once known as 'the greatest living Canadian'?", "opts": ["Dr. Wilder Penfield", "Dr. John A. Hopps", "Sir Frederick Banting", "Dr. Phil Edwards"], "ans": 0, "exp": "Dr. Wilder Penfield pioneered brain surgery at McGill University."}, {"id": "p2_21", "phase": 2, "q": "Who invented the first cardiac pacemaker?", "opts": ["Dr. Wilder Penfield", "Dr. John A. Hopps", "Sir Frederick Banting", "Charles Best"], "ans": 1, "exp": "Canadian engineer Dr. John A. Hopps invented the first cardiac pacemaker."}, {"id": "p2_22", "phase": 2, "q": "Which Canadian invented the sport of basketball in 1891?", "opts": ["Lord Stanley", "Lord Grey", "Wayne Gretzky", "James Naismith"], "ans": 3, "exp": "James Naismith invented basketball in 1891."}, {"id": "p2_23", "phase": 2, "q": "Which Governor General donated the Stanley Cup in 1892 for men's ice hockey?", "opts": ["Lord Stanley", "Lord Durham", "Lord Elgin", "Lord Grey"], "ans": 0, "exp": "Governor General Lord Stanley donated the Stanley Cup in 1892."}, {"id": "p2_24", "phase": 2, "q": "Who was Canada's 26th Governor General (first of Asian origin) and established the Clarkson Cup for women's hockey in 2005?", "opts": ["Wendy Lisogar-Cocchia", "Louise Arbour", "Adrienne Clarkson", "Agnes Macphail"], "ans": 2, "exp": "Adrienne Clarkson was Canada's first Governor General of Asian origin and founded the Clarkson Cup in 2005."}], "3": [{"id": "p3_01", "phase": 3, "q": "Who was the anti-slavery activist who became the first woman publisher in Canada in 1853 (The Provincial Freeman)?", "opts": ["Marjorie Turner-Bailey", "Mary Ann Shadd Cary", "Laura Secord", "Dr. Emily Stowe"], "ans": 1, "exp": "Mary Ann Shadd Cary became Canada's first woman publisher in 1853."}, {"id": "p3_02", "phase": 3, "q": "Who refused to surrender Quebec to the English in 1690, declaring 'My only reply will be from the mouths of my cannons!'?", "opts": ["Count Frontenac", "Pierre Le Moyne", "Samuel de Champlain", "Marquis de Montcalm"], "ans": 0, "exp": "Count Frontenac defied the English at Quebec in 1690."}, {"id": "p3_03", "phase": 3, "q": "Who was the great military hero of New France who won victories over the English from James Bay to the Caribbean?", "opts": ["Pierre Le Moyne, Sieur d'Iberville", "Jean Talon", "Count Frontenac", "Jacques Cartier"], "ans": 0, "exp": "Sieur d'Iberville won numerous victories over the English from Hudson/James Bay to Nevis."}, {"id": "p3_04", "phase": 3, "q": "Which Governor of Quebec defended Canadiens' rights, defeated a 1775 American invasion, and supervised the Loyalist migration?", "opts": ["Lord Elgin", "Lord Durham", "Sir Guy Carleton (Lord Dorchester)", "John Graves Simcoe"], "ans": 2, "exp": "Sir Guy Carleton defended Quebec in 1775 and oversaw the 1782–83 Loyalist migration."}, {"id": "p3_05", "phase": 3, "q": "Which Governor of United Canada introduced responsible government in 1848–49?", "opts": ["Lord Stanley", "Lord Elgin", "Sir Guy Carleton", "Lord Durham"], "ans": 1, "exp": "Governor Lord Elgin introduced responsible government in United Canada in 1848–49."}, {"id": "p3_06", "phase": 3, "q": "Which two democratic reformers in Upper Canada and Nova Scotia worked with La Fontaine for responsible government?", "opts": ["Sir Leonard Tilley and Sir Étienne-Paschal Taché", "John Cabot and Martin Frobisher", "Robert Baldwin and Joseph Howe", "Donald Smith and Sir Sam Steele"], "ans": 2, "exp": "Robert Baldwin (Upper Canada) and Joseph Howe (Nova Scotia) championed responsible government."}, {"id": "p3_07", "phase": 3, "q": "Who served as the Métis' greatest military leader during the 1885 rebellion?", "opts": ["Gabriel Dumont", "Chief Tecumseh", "Louis Riel", "Chief Joseph Brant"], "ans": 0, "exp": "Gabriel Dumont was the Métis' foremost military commander in 1885."}, {"id": "p3_08", "phase": 3, "q": "Which Governor General donated the Grey Cup in 1909 for Canadian football?", "opts": ["Lord Tweedsmuir", "Lord Grey", "Lord Elgin", "Lord Stanley"], "ans": 1, "exp": "Governor General Lord Grey donated the Grey Cup in 1909."}, {"id": "p3_09", "phase": 3, "q": "Which popular 15th Governor General (1935–1940, 1st Baron Tweedsmuir) championed 'Unity in Diversity'?", "opts": ["Vincent Massey", "John Buchan", "Roland Michener", "David Johnston"], "ans": 1, "exp": "John Buchan (Lord Tweedsmuir) stated that immigrant groups should retain their individuality while uniting in a new loyalty."}, {"id": "p3_10", "phase": 3, "q": "Who wrote 'Anne of Green Gables,' the famous novel set in Prince Edward Island?", "opts": ["Pauline Johnson", "Lucy Maud Montgomery", "Margaret Laurence", "Emily Carr"], "ans": 1, "exp": "Lucy Maud Montgomery wrote Anne of Green Gables."}, {"id": "p3_11", "phase": 3, "q": "After which fourth daughter of Queen Victoria were both Alberta and Lake Louise named?", "opts": ["Adrienne Clarkson", "Marjorie Turner-Bailey", "Queen Elizabeth II", "Princess Louise Caroline Alberta"], "ans": 3, "exp": "Alberta and Lake Louise in the Rockies were named after Princess Louise Caroline Alberta."}, {"id": "p3_12", "phase": 3, "q": "After which Montreal-born geologist (founder of the Geological Survey of Canada) is Canada's highest mountain named?", "opts": ["Martin Frobisher", "Sir William Logan", "Dr. Wilder Penfield", "Sir Sandford Fleming"], "ans": 1, "exp": "Mount Logan in the Yukon is named after geologist Sir William Logan."}, {"id": "p3_13", "phase": 3, "q": "Which poet celebrated the 1890s Yukon Gold Rush in his poetry?", "opts": ["Robert W. Service", "Émile Nelligan", "Stephen Leacock", "John McCrae"], "ans": 0, "exp": "Robert W. Service captured the 1890s Klondike Gold Rush in poetry."}, {"id": "p3_14", "phase": 3, "q": "After which 1576 English Arctic explorer was Iqaluit (formerly Frobisher Bay) originally named?", "opts": ["Martin Frobisher", "Samuel de Champlain", "Sir William Logan", "John Cabot"], "ans": 0, "exp": "Martin Frobisher penetrated the uncharted Arctic for Queen Elizabeth I in 1576."}, {"id": "p3_15", "phase": 3, "q": "Which navy pilot born in Trail, B.C. was killed bombing a Japanese warship in August 1945, becoming the last Canadian V.C. recipient?", "opts": ["Corporal Filip Konowal", "Lieutenant Robert Hampton Gray", "Captain Paul Triquet", "Captain Billy Bishop"], "ans": 1, "exp": "Trail, B.C.'s Lt. Robert Hampton Gray is the last Canadian awarded the Victoria Cross to date."}, {"id": "p3_16", "phase": 3, "q": "Who was the famous WWI flying ace from Owen Sound, Ontario who earned the Victoria Cross in the Royal Flying Corps?", "opts": ["Lieutenant Alexander Roberts Dunn", "Captain Billy Bishop", "Lieutenant Robert Hampton Gray", "General Sir Arthur Currie"], "ans": 1, "exp": "Captain Billy Bishop was a celebrated WWI flying ace and V.C. recipient."}, {"id": "p3_17", "phase": 3, "q": "Which British Columbia artist painted the forests and Aboriginal artifacts of the West Coast?", "opts": ["Emily Carr", "Lucy Maud Montgomery", "Tom Thomson", "Kenojuak Ashevak"], "ans": 0, "exp": "Emily Carr painted the West Coast forests and Indigenous heritage of B.C."}, {"id": "p3_18", "phase": 3, "q": "Which Canadian artist painted the iconic wilderness work 'The Jack Pine'?", "opts": ["Bill Reid", "Tom Thomson", "Jean-Paul Riopelle", "Emily Carr"], "ans": 1, "exp": "Tom Thomson painted The Jack Pine alongside the Group of Seven tradition."}, {"id": "p3_19", "phase": 3, "q": "Who pioneered modern Inuit art with etchings, prints, and soapstone sculptures?", "opts": ["Bill Reid", "Emily Carr", "Kenojuak Ashevak", "Pauline Johnson"], "ans": 2, "exp": "Kenojuak Ashevak pioneered modern Inuit prints, etchings, and soapstone carvings."}, {"id": "p3_20", "phase": 3, "q": "Which Haida artist is pictured on Page 10 of Discover Canada carving a totem pole?", "opts": ["Kenojuak Ashevak", "Tom Thomson", "Louis-Philippe Hébert", "Bill Reid"], "ans": 3, "exp": "Haida artist Bill Reid is shown carving a totem pole on Page 10."}, {"id": "p3_21", "phase": 3, "q": "Who was the celebrated Canadian jazz pianist and composer pictured receiving the Order of Canada in 1973?", "opts": ["Sir Ernest MacMillan", "Healey Willan", "Glenn Gould", "Oscar Peterson"], "ans": 3, "exp": "Oscar Peterson received the Order of Canada from Governor General Roland Michener in 1973."}, {"id": "p3_22", "phase": 3, "q": "Which hockey icon played for the Edmonton Oilers from 1979 to 1988?", "opts": ["Paul Henderson", "Wayne Gretzky", "Terry Fox", "Donovan Bailey"], "ans": 1, "exp": "Wayne Gretzky starred for the Edmonton Oilers from 1979 to 1988."}, {"id": "p3_23", "phase": 3, "q": "Who scored 'the goal heard around the world' to win the 1972 Canada–Soviet Summit Series?", "opts": ["Mark Tewksbury", "Wayne Gretzky", "Paul Henderson", "Donovan Bailey"], "ans": 2, "exp": "Paul Henderson scored the iconic 1972 Summit Series winning goal."}, {"id": "p3_24", "phase": 3, "q": "Which two co-founders of Research In Motion (RIM) invented the BlackBerry?", "opts": ["Reginald Fessenden and Alexander Graham Bell", "Mike Lazaridis and Jim Balsillie", "Matthew Evans and Henry Woodward", "Sir Frederick Banting and Charles Best"], "ans": 1, "exp": "Mike Lazaridis and Jim Balsillie of RIM invented the BlackBerry."}], "4": [{"id": "p4_01", "phase": 4, "q": "For which French monarch did Jacques Cartier make three voyages across the Atlantic between 1534 and 1542?", "opts": ["King George V", "King George III", "King Charles II", "King Francis I of France"], "ans": 3, "exp": "Jacques Cartier sailed across the Atlantic for King Francis I of France."}, {"id": "p4_02", "phase": 4, "q": "Who partnered with Samuel de Champlain to establish the first European settlement north of Florida in 1604?", "opts": ["Pierre de Monts", "Jean Talon", "Count Frontenac", "Pierre Le Moyne"], "ans": 0, "exp": "Pierre de Monts and Samuel de Champlain founded St. Croix Island and Port-Royal in 1604."}, {"id": "p4_03", "phase": 4, "q": "Which two leaders—alongside Count Frontenac—built a French Empire in North America reaching from Hudson Bay to the Gulf of Mexico?", "opts": ["Sir Leonard Tilley and Sir Étienne-Paschal Taché", "Pierre de Monts and Jacques Cartier", "Jean Talon and Bishop Laval", "Robert Baldwin and Joseph Howe"], "ans": 2, "exp": "Jean Talon, Bishop Laval, and Count Frontenac built New France's North American empire."}, {"id": "p4_04", "phase": 4, "q": "Which British officer did Laura Secord warn on foot in 1813 of a planned American attack?", "opts": ["Major-General Robert Ross", "Lieutenant James FitzGibbon", "Lieutenant-Colonel Charles de Salaberry", "Major-General Sir Isaac Brock"], "ans": 1, "exp": "Laura Secord walked 19 miles to warn Lt. James FitzGibbon before the Battle of Beaver Dams."}, {"id": "p4_05", "phase": 4, "q": "Who led an 1814 expedition from Nova Scotia that burned down the White House in Washington, D.C. in retaliation for York?", "opts": ["Duke of Wellington", "Major-General Sir Isaac Brock", "General Sir Arthur Currie", "Major-General Robert Ross"], "ans": 3, "exp": "Major-General Robert Ross led the 1814 Washington expedition and was later buried in Halifax."}, {"id": "p4_06", "phase": 4, "q": "Who sent some of his best soldiers to defend Canada in 1814 and chose Bytown (now Ottawa) for the Rideau Canal?", "opts": ["Lord Durham", "Lord Elgin", "The Duke of Wellington", "Major-General Robert Ross"], "ans": 2, "exp": "The Duke of Wellington selected Bytown (now Ottawa) as the endpoint of the Rideau Canal military waterway."}, {"id": "p4_07", "phase": 4, "q": "Which Quebec reformer—alongside Cartier and Macdonald—later became one of the Fathers of Confederation?", "opts": ["Count Frontenac", "Lord Elgin", "Gabriel Dumont", "Sir Étienne-Paschal Taché"], "ans": 3, "exp": "Sir Étienne-Paschal Taché was a key reformer who became a Father of Confederation."}, {"id": "p4_08", "phase": 4, "q": "Who won Olympic bronze medals in 1928, 1932, and 1936, graduated from McGill Medical School, and served as an Army captain in WWII?", "opts": ["Donovan Bailey", "Dr. Phil Edwards", "Mark Tewksbury", "Dr. Wilder Penfield"], "ans": 1, "exp": "British Guiana-born Dr. Phil Edwards won Olympic medals for Canada and became a doctor and WWII captain."}, {"id": "p4_09", "phase": 4, "q": "Which Canadian war artist commemorated Canada's D-Day Juno Beach landing in a famous painting?", "opts": ["Emily Carr", "Tom Thomson", "Jean-Paul Riopelle", "Orville Fisher"], "ans": 3, "exp": "War artist Orville Fisher's D-Day painting commemorates Canadian soldiers on Juno Beach."}, {"id": "p4_10", "phase": 4, "q": "Who is pictured on Page 29 of Discover Canada with his grandchildren as the 28th Governor General since Confederation?", "opts": ["Vincent Massey", "Roland Michener", "John Buchan", "David Johnston"], "ans": 3, "exp": "David Johnston was Canada's 28th Governor General (pictured in Discover Canada; Louise Arbour is current in 2026)."}, {"id": "p4_11", "phase": 4, "q": "Which 20th Governor General is pictured presenting the Order of Canada to Oscar Peterson in 1973 (alongside a portrait of 18th GG Vincent Massey)?", "opts": ["John Buchan", "Roland Michener", "Adrienne Clarkson", "David Johnston"], "ans": 1, "exp": "Roland Michener (20th GG) presented the Order of Canada to Oscar Peterson in 1973."}, {"id": "p4_12", "phase": 4, "q": "Who was born in present-day Toronto, rode in the Charge of the Light Brigade (1854), and was the first Canadian awarded the Victoria Cross?", "opts": ["Corporal Filip Konowal", "Able Seaman William Hall", "Lieutenant Alexander Roberts Dunn", "Captain Billy Bishop"], "ans": 2, "exp": "Lt. Alexander Roberts Dunn became the first Canadian V.C. recipient in the 1854 Crimean War."}, {"id": "p4_13", "phase": 4, "q": "Who was born in Horton, Nova Scotia (to parents who were American slaves) and became the first Black man awarded the Victoria Cross (1857)?", "opts": ["Able Seaman William Hall", "Corporal Filip Konowal", "Dr. Phil Edwards", "Lieutenant Alexander Roberts Dunn"], "ans": 0, "exp": "Able Seaman William Hall earned the V.C. at the Siege of Lucknow in 1857."}, {"id": "p4_14", "phase": 4, "q": "Which Ukrainian-born soldier earned the V.C. at Hill 70 (1917), becoming the first Canadian Corps recipient not born in the British Empire?", "opts": ["Captain Paul Triquet", "Corporal Filip Konowal", "Captain Billy Bishop", "Lieutenant Robert Hampton Gray"], "ans": 1, "exp": "Corporal Filip Konowal showed extraordinary courage at Hill 70 in 1917."}, {"id": "p4_15", "phase": 4, "q": "Which soldier from Cabano, Quebec earned the WWII Victoria Cross leading his men and tanks at Casa Berardi, Italy (1943)?", "opts": ["Captain Billy Bishop", "Lieutenant Robert Hampton Gray", "Corporal Filip Konowal", "Captain Paul Triquet"], "ans": 3, "exp": "Captain Paul Triquet won the V.C. during the Italian campaign in 1943."}, {"id": "p4_16", "phase": 4, "q": "Who is the Olympic gold medallist swimmer and gay rights activist featured on Page 13 of Discover Canada?", "opts": ["Dr. Phil Edwards", "Donovan Bailey", "Paul Henderson", "Mark Tewksbury"], "ans": 3, "exp": "Mark Tewksbury is highlighted on Page 13 as an Olympic gold medallist and activist."}, {"id": "p4_17", "phase": 4, "q": "Who is the Nova Scotia Olympian and descendant of Black Loyalists featured on Page 13 of Discover Canada?", "opts": ["Chantal Petitclerc", "Marjorie Turner-Bailey", "Catriona Le May Doan", "Mary Ann Shadd Cary"], "ans": 1, "exp": "Marjorie Turner-Bailey descends from Black Loyalists who fled America in the 1780s."}, {"id": "p4_18", "phase": 4, "q": "Who is the world-champion wheelchair racer and Paralympic gold medallist highlighted on Page 26 of Discover Canada?", "opts": ["Chantal Petitclerc", "Catriona Le May Doan", "Rick Hansen", "Marjorie Turner-Bailey"], "ans": 0, "exp": "Chantal Petitclerc is a champion Canadian wheelchair racer and Paralympic gold medallist."}, {"id": "p4_19", "phase": 4, "q": "Which Canadian became a world-record sprinter and double Olympic gold medallist in 1996?", "opts": ["Dr. Phil Edwards", "Donovan Bailey", "Paul Henderson", "Mark Tewksbury"], "ans": 1, "exp": "Donovan Bailey won double Olympic gold and set a world sprint record in 1996."}, {"id": "p4_20", "phase": 4, "q": "Which Canadian athlete won an Olympic gold medal in speed skating at the 2002 Winter Games?", "opts": ["Emily Carr", "Chantal Petitclerc", "Marjorie Turner-Bailey", "Catriona Le May Doan"], "ans": 3, "exp": "Catriona Le May Doan won speed-skating gold at the 2002 Winter Olympics."}, {"id": "p4_21", "phase": 4, "q": "Who was the most notable painter of 1950s Quebec's Les Automatistes, pioneers of modern abstract art?", "opts": ["Louis-Philippe Hébert", "Jean-Paul Riopelle", "Tom Thomson", "Bill Reid"], "ans": 1, "exp": "Jean-Paul Riopelle and Les Automatistes pioneered modern abstract art in Quebec."}, {"id": "p4_22", "phase": 4, "q": "Which world-renowned Canadian concert pianist is listed in Discover Canada alongside composers Sir Ernest MacMillan and Healey Willan?", "opts": ["Glenn Gould", "Oscar Peterson", "Denys Arcand", "Stephen Leacock"], "ans": 0, "exp": "Glenn Gould was one of the world's most celebrated classical concert pianists."}, {"id": "p4_23", "phase": 4, "q": "Which two Canadians are celebrated in Discover Canada as pioneering communications thinkers?", "opts": ["Marshall McLuhan and Harold Innis", "Michael Ondaatje and Rohinton Mistry", "Norman Jewison and Atom Egoyan", "Robertson Davies and Mordecai Richler"], "ans": 0, "exp": "Marshall McLuhan and Harold Innis are Canada's famed communications thinkers."}, {"id": "p4_24", "phase": 4, "q": "Who sent the world's first wireless voice message (radio), and which two Canadians invented the first electric light bulb?", "opts": ["Mike Lazaridis (radio); Joseph-Armand Bombardier & Wilder Penfield (light bulb)", "Gerhard Herzberg (radio); John Polanyi & Michael Smith (light bulb)", "Alexander Graham Bell (radio); Sir Sandford Fleming & Charles Best (light bulb)", "Reginald Fessenden (radio); Matthew Evans & Henry Woodward (light bulb)"], "ans": 3, "exp": "Reginald Fessenden pioneered radio; Evans & Woodward invented the light bulb and sold the patent to Edison (alongside Nobel laureates Herzberg, Polanyi, Altman, Taylor, Smith & Brockhouse)."}]};
+
+    const STYLES = {
+      amber:  { tab: 'bg-amber-100 text-amber-950 shadow-2xs', kicker: 'text-amber-700', badge: 'bg-amber-50 text-amber-900 border border-amber-200', btn: 'bg-amber-500 hover:bg-amber-600', hover: 'hover:border-amber-400', optHover: 'hover:border-amber-300 hover:bg-amber-50/40', selBorder: 'border-amber-500 bg-amber-50/80 text-slate-900 ring-1 ring-amber-400/50', selLetter: 'bg-amber-500 text-white border-amber-500' },
+      sky:    { tab: 'bg-sky-100 text-sky-950 shadow-2xs', kicker: 'text-sky-700', badge: 'bg-sky-50 text-sky-900 border border-sky-200', btn: 'bg-sky-600 hover:bg-sky-700', hover: 'hover:border-sky-400', optHover: 'hover:border-sky-300 hover:bg-sky-50/40', selBorder: 'border-sky-500 bg-sky-50/80 text-slate-900 ring-1 ring-sky-400/50', selLetter: 'bg-sky-600 text-white border-sky-600' },
+      teal:   { tab: 'bg-teal-100 text-teal-950 shadow-2xs', kicker: 'text-teal-700', badge: 'bg-teal-50 text-teal-900 border border-teal-200', btn: 'bg-teal-600 hover:bg-teal-700', hover: 'hover:border-teal-400', optHover: 'hover:border-teal-300 hover:bg-teal-50/40', selBorder: 'border-teal-500 bg-teal-50/80 text-slate-900 ring-1 ring-teal-400/50', selLetter: 'bg-teal-600 text-white border-teal-600' },
+      indigo: { tab: 'bg-indigo-100 text-indigo-950 shadow-2xs', kicker: 'text-indigo-700', badge: 'bg-indigo-50 text-indigo-900 border border-indigo-200', btn: 'bg-indigo-600 hover:bg-indigo-700', hover: 'hover:border-indigo-400', optHover: 'hover:border-indigo-300 hover:bg-indigo-50/40', selBorder: 'border-indigo-500 bg-indigo-50/80 text-slate-900 ring-1 ring-indigo-400/50', selLetter: 'bg-indigo-600 text-white border-indigo-600' },
+    };
+
+    let currentPhase = 1;
+    let mainMode = 'narrative';
+    let activeQuizKey = null;
+    let quizItems = [];
+    let quizViewMode = 'list';
+    let cardIndex = 0;
+
+    function getMeta(p) { return PHASE_META[String(p || currentPhase)]; }
+    function getStyle(p) { return STYLES[getMeta(p).accent]; }
+
+    function setPhase(p) {
+      currentPhase = p;
+      renderShell();
+      if (mainMode === 'test') {
+        startQuiz(p, false);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function setMainMode(mode) {
+      mainMode = mode;
+      renderShell();
+      if (mode === 'test') {
+        showTestHome();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToPhaseTest(p) {
+      currentPhase = p;
+      mainMode = 'test';
+      renderShell();
+      startQuiz(p, false);
+    }
+
+    function renderShell() {
+      const meta = getMeta();
+      const st = getStyle();
+
+      [1, 2, 3, 4].forEach(n => {
+        const btn = document.getElementById('tab-p' + n);
+        const s = getStyle(n);
+        btn.className = n === currentPhase
+          ? `px-2.5 py-1 rounded-md font-bold transition whitespace-nowrap ${s.tab}`
+          : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
+      });
+
+      const bN = document.getElementById('mode-narrative');
+      const bT = document.getElementById('mode-test');
+      bN.className = mainMode === 'narrative' ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition whitespace-nowrap' : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
+      bT.className = mainMode === 'test' ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition whitespace-nowrap' : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
+
+      document.getElementById('btn-print').classList.toggle('hidden', mainMode !== 'narrative');
+      document.getElementById('view-narrative').classList.toggle('hidden', mainMode !== 'narrative');
+      document.getElementById('view-test').classList.toggle('hidden', mainMode !== 'test');
+
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById('narrative-p' + n).classList.toggle('hidden', n !== currentPhase);
+      });
+
+      document.getElementById('narrative-caption').innerHTML =
+        `<strong class="${st.kicker}">${meta.name} (${meta.target}):</strong> ${meta.desc}`;
+    }
+
+    function loadBest() {
+      try { return JSON.parse(localStorage.getItem('cit_people_4p_best_v1') || '{}'); }
+      catch { return {}; }
+    }
+
+    function saveBest(key, c, t) {
+      if (!t) return;
+      const store = loadBest();
+      const k = String(key);
+      const prev = store[k];
+      if (!prev || (c / t) >= (prev.c / prev.t)) {
+        store[k] = { c, t };
+        try { localStorage.setItem('cit_people_4p_best_v1', JSON.stringify(store)); } catch {}
+      }
+    }
+
+    function showTestHome() {
+      document.getElementById('test-quiz').classList.add('hidden');
+      document.getElementById('test-home').classList.remove('hidden');
+      const best = loadBest();
+
+      const badge = document.getElementById('test-phase-badge');
+      badge.textContent = '96 Important People • 4 Priority Phases';
+      badge.className = 'text-[11px] font-bold uppercase tracking-widest text-amber-700';
+
+      document.getElementById('phase-cards-grid').innerHTML = [1, 2, 3, 4].map(n => {
+        const m = getMeta(n);
+        const s = getStyle(n);
+        const cnt = PHASE_QS[String(n)].length;
+        const b = best[String(n)];
+        const bestBadge = b
+          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${b.c === b.t ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">Best: ${b.c}/${b.t}</span>`
+          : '';
+        return `
+          <button type="button" onclick="jumpToPhaseTest(${n})" class="text-left bg-white ${s.hover} hover:shadow-sm border border-slate-200 rounded-2xl p-4 sm:p-5 transition flex flex-col justify-between gap-3 shadow-2xs group">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-widest ${s.kicker}">Priority Phase ${n}</span>
+                <div class="flex items-center gap-1.5">
+                  ${bestBadge}
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full ${s.badge}">${cnt} People</span>
+                </div>
+              </div>
+              <h2 class="text-base font-extrabold text-slate-900 mt-1">${m.name}</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${m.desc}</p>
+            </div>
+            <div class="text-xs font-bold ${s.kicker} group-hover:translate-x-0.5 transition-transform">Start Phase ${n} Test →</div>
+          </button>
+        `;
+      }).join('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuizItem(raw, shuffleOpts) {
+      if (!shuffleOpts) return { ...raw, opts: raw.opts.slice(), selected: null, checked: false };
+      const indexed = raw.opts.map((text, idx) => ({ text, isAns: idx === raw.ans }));
+      const mixed = shuffleArr(indexed);
+      return { ...raw, opts: mixed.map(x => x.text), ans: mixed.findIndex(x => x.isAns), selected: null, checked: false };
+    }
+
+    function getAllCombined() {
+      return [...PHASE_QS['1'], ...PHASE_QS['2'], ...PHASE_QS['3'], ...PHASE_QS['4']];
+    }
+
+    function startQuiz(key, forceShuffle) {
+      activeQuizKey = key;
+      const shuffleQ = forceShuffle || document.getElementById('opt-shuffle-q').checked;
+      const shuffleO = document.getElementById('opt-shuffle-o').checked;
+
+      let pool = (key === 'all' || key === 'mock20') ? getAllCombined() : PHASE_QS[String(key)].slice();
+      if (shuffleQ) pool = shuffleArr(pool);
+      if (key === 'mock20') pool = pool.slice(0, 20);
+
+      quizItems = pool.map(raw => buildQuizItem(raw, shuffleO));
+      cardIndex = 0;
+
+      const stylePhase = typeof key === 'number' ? key : 1;
+      const st = getStyle(stylePhase);
+      const kicker = document.getElementById('quiz-kicker');
+      kicker.className = `text-[11px] font-bold uppercase tracking-widest ${st.kicker}`;
+      const title = document.getElementById('quiz-title');
+
+      if (key === 'mock20') {
+        kicker.textContent = 'Random Speed Test • Pass Mark: 15 / 20';
+        title.textContent = '20-Person Random Practice Test';
+      } else if (key === 'all') {
+        kicker.textContent = `All 4 Phases Combined • ${quizItems.length} People`;
+        title.textContent = 'Complete Discover Canada & Surrey/B.C. People Test';
+      } else {
+        const m = getMeta(key);
+        kicker.textContent = `Priority Phase ${key} of 4 • ${quizItems.length} People`;
+        title.textContent = m.name;
+      }
+
+      document.getElementById('btn-check-all-top').className = `px-3 py-1.5 rounded-lg ${st.btn} text-white font-bold transition shadow-2xs`;
+      document.getElementById('btn-check-all-bottom').className = `px-4 py-2 rounded-xl ${st.btn} text-white text-sm font-bold transition shadow-xs`;
+
+      document.getElementById('test-home').classList.add('hidden');
+      document.getElementById('test-quiz').classList.remove('hidden');
+      document.getElementById('result-banner').classList.add('hidden');
+
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setQuizViewMode(mode) {
+      quizViewMode = mode;
+      const bL = document.getElementById('qmode-list');
+      const bC = document.getElementById('qmode-card');
+      bL.className = mode === 'list' ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition' : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+      bC.className = mode === 'card' ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition' : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+      renderQuiz();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderQuestionCard(item, idx) {
+      const st = getStyle(item.phase);
+      const letters = ['A', 'B', 'C', 'D'];
+      const isRight = item.checked && item.selected === item.ans;
+      const isWrong = item.checked && item.selected !== item.ans;
+
+      let borderCls = 'border-slate-200';
+      if (isRight) borderCls = 'border-emerald-300 ring-1 ring-emerald-200/70';
+      else if (isWrong) borderCls = 'border-rose-300 ring-1 ring-rose-200/70';
+
+      const optsHtml = item.opts.map((optText, oIdx) => {
+        const chosen = item.selected === oIdx;
+        const isCorrectOpt = oIdx === item.ans;
+
+        let cls = `border-slate-200 bg-white ${st.optHover} text-slate-700`;
+        let tag = '';
+        let letterCls = 'bg-slate-100 text-slate-600 border-slate-200';
+
+        if (!item.checked) {
+          if (chosen) { cls = st.selBorder; letterCls = st.selLetter; }
+        } else {
+          if (isCorrectOpt) {
+            cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+            letterCls = 'bg-emerald-600 text-white border-emerald-600';
+            tag = '<span class="ml-auto text-[11px] font-bold text-emerald-700 whitespace-nowrap pl-2">✓ Correct</span>';
+          } else if (chosen && !isCorrectOpt) {
+            cls = 'border-rose-400 bg-rose-50 text-rose-950';
+            letterCls = 'bg-rose-500 text-white border-rose-500';
+            tag = '<span class="ml-auto text-[11px] font-bold text-rose-700 whitespace-nowrap pl-2">✗ Your choice</span>';
+          } else {
+            cls = 'border-slate-100 bg-slate-50/60 text-slate-400';
+            letterCls = 'bg-slate-100 text-slate-400 border-slate-200';
+          }
+        }
+
+        return `
+          <button type="button" onclick="selectOption(${idx}, ${oIdx})" class="opt-btn w-full text-left rounded-xl border px-3.5 py-2.5 text-sm flex items-start gap-2.5 ${cls}">
+            <span class="w-5 h-5 rounded-md border text-[11px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5 ${letterCls}">${letters[oIdx]}</span>
+            <span class="leading-snug">${escapeHtml(optText)}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      let footerHtml = '';
+      if (!item.checked) {
+        const disabled = item.selected === null ? 'disabled' : '';
+        footerHtml = `
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold ${st.kicker}">Phase ${item.phase}</span>
+            <button type="button" onclick="checkOne(${idx})" ${disabled} class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${item.selected === null ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-slate-900 hover:bg-slate-800 text-white'}">Check Answer</button>
+          </div>
+        `;
+      } else {
+        const statusMsg = isRight
+          ? '<span class="text-xs font-bold text-emerald-700">✓ Correct!</span>'
+          : (item.selected === null
+              ? '<span class="text-xs font-bold text-amber-700">Unanswered — correct person highlighted above</span>'
+              : '<span class="text-xs font-bold text-rose-700">✗ Incorrect — correct person highlighted in green</span>');
+        footerHtml = `
+          <div class="mt-3 flex items-center justify-between gap-2">
+            ${statusMsg}
+            <span class="text-[11px] font-semibold ${st.kicker}">Phase ${item.phase}</span>
+          </div>
+          <div class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">Memory note:</strong> ${escapeHtml(item.exp)}</div>
+        `;
+      }
+
+      return `
+        <div id="q-card-${idx}" class="bg-white rounded-2xl border ${borderCls} p-4 sm:p-5 shadow-2xs">
+          <div class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug mb-3">
+            <span class="${st.kicker} mr-1">${idx + 1}.</span>${escapeHtml(item.q)}
+          </div>
+          <div class="space-y-2">${optsHtml}</div>
+          ${footerHtml}
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('questions-container');
+      const listBar = document.getElementById('list-bottom-bar');
+      const cardBar = document.getElementById('card-nav-bar');
+
+      if (quizViewMode === 'list') {
+        container.innerHTML = quizItems.map((item, idx) => renderQuestionCard(item, idx)).join('');
+        listBar.classList.remove('hidden');
+        cardBar.classList.add('hidden');
+      } else {
+        const item = quizItems[cardIndex];
+        container.innerHTML = item ? renderQuestionCard(item, cardIndex) : '';
+        listBar.classList.add('hidden');
+        cardBar.classList.remove('hidden');
+        document.getElementById('card-progress').textContent = `Person ${cardIndex + 1} of ${quizItems.length}`;
+        document.getElementById('btn-prev').disabled = cardIndex === 0;
+        document.getElementById('btn-next').disabled = cardIndex >= quizItems.length - 1;
+      }
+      updateQuizSummary();
+    }
+
+    function selectOption(idx, oIdx) {
+      const item = quizItems[idx];
+      if (!item || item.checked) return;
+      item.selected = oIdx;
+      if (document.getElementById('opt-auto-check').checked) item.checked = true;
+      if (quizViewMode === 'list') {
+        const el = document.getElementById('q-card-' + idx);
+        if (el) el.outerHTML = renderQuestionCard(item, idx);
+        updateQuizSummary();
+      } else {
+        renderQuiz();
+      }
+    }
+
+    function checkOne(idx) {
+      const item = quizItems[idx];
+      if (!item || item.selected === null) return;
+      item.checked = true;
+      if (quizViewMode === 'list') {
+        const el = document.getElementById('q-card-' + idx);
+        if (el) el.outerHTML = renderQuestionCard(item, idx);
+        updateQuizSummary();
+      } else {
+        renderQuiz();
+      }
+    }
+
+    function checkAllAnswered() {
+      quizItems.forEach(x => { x.checked = true; });
+      renderQuiz();
+      document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function updateQuizSummary() {
+      const total = quizItems.length;
+      const checked = quizItems.filter(x => x.checked).length;
+      const correct = quizItems.filter(x => x.checked && x.selected === x.ans).length;
+      const wrong = checked - correct;
+
+      const pill = document.getElementById('quiz-live-score');
+      if (checked === 0) {
+        const sel = quizItems.filter(x => x.selected !== null).length;
+        pill.textContent = `${sel} / ${total} selected`;
+        pill.className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200';
+      } else {
+        const pct = Math.round((correct / checked) * 100);
+        pill.textContent = `${correct}/${checked} correct (${pct}%)`;
+        pill.className = pct >= 75
+          ? 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold border border-emerald-200'
+          : 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-bold border border-amber-200';
+      }
+
+      const banner = document.getElementById('result-banner');
+      if (checked === total && total > 0) {
+        const pct = Math.round((correct / total) * 100);
+        const passed = pct >= 75;
+        saveBest(activeQuizKey, correct, total);
+        banner.classList.remove('hidden');
+        banner.className = passed
+          ? 'rounded-2xl border border-emerald-300 bg-emerald-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3'
+          : 'rounded-2xl border border-rose-300 bg-rose-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3';
+        document.getElementById('result-headline').textContent = passed
+          ? `🎉 Passed! ${correct} / ${total} (${pct}%)`
+          : `Score: ${correct} / ${total} (${pct}%) — 75% needed to pass`;
+        document.getElementById('result-headline').className = passed
+          ? 'text-base sm:text-lg font-extrabold text-emerald-950'
+          : 'text-base sm:text-lg font-extrabold text-rose-950';
+        document.getElementById('result-detail').textContent = wrong === 0
+          ? 'Perfect score! Every name locked in.'
+          : `${correct} right • ${wrong} missed — review the memory notes below or retry only the missed people.`;
+        document.getElementById('result-detail').className = passed
+          ? 'text-xs sm:text-sm mt-0.5 text-emerald-800'
+          : 'text-xs sm:text-sm mt-0.5 text-rose-800';
+        const retryBtn = document.getElementById('btn-retry-missed');
+        retryBtn.classList.toggle('hidden', wrong === 0);
+        if (wrong > 0) retryBtn.textContent = `Retry Missed (${wrong})`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function retryMissed() {
+      const shuffleO = document.getElementById('opt-shuffle-o').checked;
+      const missed = quizItems.filter(x => x.selected !== x.ans);
+      if (!missed.length) return;
+      const allPool = getAllCombined();
+      quizItems = missed.map(m => buildQuizItem(allPool.find(q => q.id === m.id), shuffleO));
+      cardIndex = 0;
+      document.getElementById('quiz-kicker').textContent = `Retry Missed People • ${quizItems.length} Questions`;
+      document.getElementById('result-banner').classList.add('hidden');
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCurrentQuiz() {
+      startQuiz(activeQuizKey, activeQuizKey === 'mock20');
+    }
+
+    function moveCard(delta) {
+      const next = cardIndex + delta;
+      if (next >= 0 && next < quizItems.length) {
+        cardIndex = next;
+        renderQuiz();
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (mainMode === 'test' && !document.getElementById('test-quiz').classList.contains('hidden') && quizViewMode === 'card') {
+        const item = quizItems[cardIndex];
+        if (!item) return;
+        if (['1', '2', '3', '4'].includes(e.key)) selectOption(cardIndex, parseInt(e.key, 10) - 1);
+        else if (e.key === 'Enter') {
+          if (!item.checked && item.selected !== null) checkOne(cardIndex);
+          else if (item.checked && cardIndex < quizItems.length - 1) moveCard(1);
+        } else if (e.key === 'ArrowRight') moveCard(1);
+        else if (e.key === 'ArrowLeft') moveCard(-1);
+      }
+    });
+
+    renderShell();
+  </script>
+</body>
+</html>
