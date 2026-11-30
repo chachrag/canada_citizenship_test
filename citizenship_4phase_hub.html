@@ -1305,6 +1305,20 @@
           </button>
         </div>
 
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-slate-900">Wrong &amp; Don't Know List</span>
+              <span id="home-review-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">0 saved</span>
+            </div>
+            <p id="home-review-sub" class="text-xs text-slate-600 mt-0.5">Questions you answer wrong or mark "Don't know" are saved here automatically.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" onclick="showReviewList('home')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100/70 text-amber-950 font-bold transition">View List</button>
+            <button type="button" id="btn-home-practice-review" onclick="startReviewQuiz('all')" class="hidden px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold transition">Practice List →</button>
+          </div>
+        </div>
+
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 pt-1 px-1">
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
             <input id="opt-shuffle-q" type="checkbox" class="rounded border-slate-300" checked>
@@ -1336,6 +1350,7 @@
               <button type="button" id="qmode-card" onclick="setQuizViewMode('card')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">1-by-1</button>
             </div>
             <button type="button" id="btn-check-all-top" onclick="checkAllAnswered()" class="px-3 py-1.5 rounded-lg text-white font-bold transition shadow-2xs">Check All</button>
+            <button type="button" id="btn-quiz-review-list" onclick="showReviewList('quiz')" class="px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold transition">Wrong / DK (<span id="quiz-review-count">0</span>)</button>
             <button type="button" onclick="resetCurrentQuiz()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 font-semibold transition">Reset</button>
             <button type="button" onclick="showTestHome()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold transition">← Categories</button>
           </div>
@@ -1348,6 +1363,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <button type="button" id="btn-retry-missed" onclick="retryMissed()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold transition">Retry Missed Only</button>
+            <button type="button" id="btn-banner-review-list" onclick="showReviewList('quiz')" class="hidden px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold transition">Open Wrong / DK List</button>
             <button type="button" onclick="resetCurrentQuiz()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold transition">Try Again</button>
           </div>
         </div>
@@ -1364,6 +1380,30 @@
           <span id="card-progress" class="text-xs font-semibold text-slate-500"></span>
           <button type="button" id="btn-next" onclick="moveCard(1)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white disabled:opacity-40 transition">Next →</button>
         </div>
+      </div>
+
+      <!-- Wrong & Don't Know Review List Screen -->
+      <div id="test-review" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-amber-700">Separate Study List</div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Wrong &amp; Don't Know List</h2>
+            <p id="review-summary-sub" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 font-semibold">
+              <button type="button" id="rfilter-all" onclick="setReviewFilter('all')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition">All</button>
+              <button type="button" id="rfilter-wrong" onclick="setReviewFilter('wrong')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Wrong</button>
+              <button type="button" id="rfilter-dk" onclick="setReviewFilter('dont_know')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Don't Know</button>
+            </div>
+            <button type="button" id="btn-practice-review" onclick="startReviewQuiz()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold transition shadow-2xs">Practice These</button>
+            <button type="button" id="btn-clear-review" onclick="clearReviewList()" class="px-2.5 py-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-700 font-semibold transition">Clear All</button>
+            <button type="button" id="btn-review-back" onclick="exitReviewList()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold transition">← Back</button>
+          </div>
+        </div>
+
+        <div id="review-list-container" class="space-y-3"></div>
       </div>
 
     </section>
@@ -1394,11 +1434,14 @@
     let currentPhase = 1;       // 1..4
     let mainMode = 'test';      // 'narrative' | 'test'
     const p1Scope = 'fed_bc';
-    let activeCatKey = null;    // 1..6 | 'all' | 'mock20'
+    let activeCatKey = null;    // 1..6 | 'all' | 'mock20' | 'review'
     let quizItems = [];
     let quizViewMode = 'list';  // 'list' | 'card'
     let cardIndex = 0;
     let tagsVisible = true;
+    let reviewFilter = 'all';   // 'all' | 'wrong' | 'dont_know'
+    let reviewReturnScreen = 'home';
+    const REVIEW_STORAGE_KEY = 'cit_unified_4p_review_v1';
 
     function getMeta() { return PHASE_META[String(currentPhase)]; }
     function getStyle() { return ACCENT_STYLES[getMeta().accent]; }
@@ -1559,6 +1602,85 @@
       return raw.filter(q => q.scope === 'federal' || q.scope === 'bc');
     }
 
+    function findQuestionById(id) {
+      const target = String(id);
+      for (const p of ['1', '2', '3', '4']) {
+        const found = (PHASE_QUESTIONS[p] || []).find(q => String(q.id) === target);
+        if (found) return { ...found, phase: Number(p) };
+      }
+      return null;
+    }
+
+    function loadReviewMap() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || '{}');
+        return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+      } catch { return {}; }
+    }
+
+    function saveReviewMap(map) {
+      try { localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(map)); } catch {}
+      updateReviewBadges();
+    }
+
+    function getReviewEntries(filterMode) {
+      const map = loadReviewMap();
+      const entries = Object.values(map)
+        .filter(e => e && findQuestionById(e.id))
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      if (filterMode === 'wrong') return entries.filter(e => e.status === 'wrong');
+      if (filterMode === 'dont_know') return entries.filter(e => e.status === 'dont_know');
+      return entries;
+    }
+
+    function updateReviewBadges() {
+      const all = getReviewEntries('all');
+      const wrongCount = all.filter(e => e.status === 'wrong').length;
+      const dkCount = all.filter(e => e.status === 'dont_know').length;
+      const total = all.length;
+
+      const homeBadge = document.getElementById('home-review-badge');
+      const homeSub = document.getElementById('home-review-sub');
+      const homePractice = document.getElementById('btn-home-practice-review');
+      if (homeBadge) homeBadge.textContent = `${total} saved`;
+      if (homeSub) {
+        homeSub.textContent = total === 0
+          ? 'Questions you answer wrong or mark "Don\'t know" are saved here automatically.'
+          : `${wrongCount} wrong • ${dkCount} don't know — review them together or practice only these questions.`;
+      }
+      if (homePractice) {
+        homePractice.classList.toggle('hidden', total === 0);
+        if (total > 0) homePractice.textContent = `Practice List (${total}) →`;
+      }
+
+      const qCount = document.getElementById('quiz-review-count');
+      if (qCount) qCount.textContent = total;
+      const bReview = document.getElementById('btn-banner-review-list');
+      if (bReview) {
+        bReview.classList.toggle('hidden', total === 0);
+        if (total > 0) bReview.textContent = `View Wrong / DK List (${total})`;
+      }
+    }
+
+    function recordItemOutcome(item) {
+      if (!item || !item.checked) return;
+      const map = loadReviewMap();
+      const key = String(item.id);
+      if (item.selected === 'dont_know') {
+        map[key] = { id: item.id, status: 'dont_know', phase: item.phase || currentPhase, updatedAt: Date.now() };
+        item.clearedFromReview = false;
+        saveReviewMap(map);
+      } else if (item.selected !== null && item.selected !== item.ans) {
+        map[key] = { id: item.id, status: 'wrong', phase: item.phase || currentPhase, updatedAt: Date.now() };
+        item.clearedFromReview = false;
+        saveReviewMap(map);
+      } else if (item.selected === item.ans && map[key]) {
+        delete map[key];
+        item.clearedFromReview = true;
+        saveReviewMap(map);
+      }
+    }
+
     function bestKey(catKey) {
       return currentPhase === 1 ? `p1_${p1Scope}_${catKey}` : `p${currentPhase}_${catKey}`;
     }
@@ -1569,7 +1691,7 @@
     }
 
     function saveBest(catKey, c, t) {
-      if (!t) return;
+      if (!t || catKey === 'review') return;
       const store = loadBest();
       const k = bestKey(catKey);
       const prev = store[k];
@@ -1581,8 +1703,10 @@
 
     function showTestHome(skipPush) {
       document.getElementById('test-quiz').classList.add('hidden');
+      document.getElementById('test-review').classList.add('hidden');
       document.getElementById('test-home').classList.remove('hidden');
       renderTestHome();
+      updateReviewBadges();
       if (!skipPush) pushNavState('home', null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1684,10 +1808,169 @@
       document.getElementById('btn-check-all-bottom').className = `px-4 py-2 rounded-xl ${st.btn} text-white text-sm font-bold transition shadow-xs`;
 
       document.getElementById('test-home').classList.add('hidden');
+      document.getElementById('test-review').classList.add('hidden');
       document.getElementById('test-quiz').classList.remove('hidden');
       document.getElementById('result-banner').classList.add('hidden');
 
       if (!skipPush) pushNavState('quiz', catKey);
+      updateReviewBadges();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showReviewList(fromScreen, skipPush) {
+      if (fromScreen) reviewReturnScreen = fromScreen;
+      document.getElementById('test-home').classList.add('hidden');
+      document.getElementById('test-quiz').classList.add('hidden');
+      document.getElementById('test-review').classList.remove('hidden');
+      renderReviewList();
+      if (!skipPush) pushNavState('review', null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitReviewList() {
+      if (reviewReturnScreen === 'quiz' && quizItems.length > 0) {
+        document.getElementById('test-review').classList.add('hidden');
+        document.getElementById('test-quiz').classList.remove('hidden');
+        updateReviewBadges();
+        renderQuiz();
+      } else {
+        showTestHome();
+      }
+    }
+
+    function setReviewFilter(mode) {
+      reviewFilter = mode;
+      renderReviewList();
+    }
+
+    function removeReviewItem(id) {
+      const map = loadReviewMap();
+      delete map[String(id)];
+      saveReviewMap(map);
+      renderReviewList();
+    }
+
+    function clearReviewList() {
+      const all = getReviewEntries('all');
+      if (!all.length) return;
+      if (!confirm(`Clear all ${all.length} saved Wrong & Don't Know questions?`)) return;
+      saveReviewMap({});
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const all = getReviewEntries('all');
+      const wrongCount = all.filter(e => e.status === 'wrong').length;
+      const dkCount = all.filter(e => e.status === 'dont_know').length;
+      const filtered = getReviewEntries(reviewFilter);
+
+      document.getElementById('review-summary-sub').textContent = all.length === 0
+        ? 'No saved questions yet.'
+        : `${all.length} total saved • ${wrongCount} wrong • ${dkCount} don't know`;
+
+      const fAll = document.getElementById('rfilter-all');
+      const fW = document.getElementById('rfilter-wrong');
+      const fDk = document.getElementById('rfilter-dk');
+      const activeCls = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition';
+      const idleCls = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+      fAll.className = reviewFilter === 'all' ? activeCls : idleCls;
+      fW.className = reviewFilter === 'wrong' ? activeCls : idleCls;
+      fDk.className = reviewFilter === 'dont_know' ? activeCls : idleCls;
+      fAll.textContent = `All (${all.length})`;
+      fW.textContent = `Wrong (${wrongCount})`;
+      fDk.textContent = `Don't Know (${dkCount})`;
+
+      const practiceBtn = document.getElementById('btn-practice-review');
+      practiceBtn.disabled = filtered.length === 0;
+      practiceBtn.classList.toggle('opacity-40', filtered.length === 0);
+      practiceBtn.classList.toggle('cursor-not-allowed', filtered.length === 0);
+      practiceBtn.textContent = filtered.length > 0 ? `Practice These (${filtered.length})` : 'Practice These';
+
+      const clearBtn = document.getElementById('btn-clear-review');
+      clearBtn.classList.toggle('hidden', all.length === 0);
+
+      const backBtn = document.getElementById('btn-review-back');
+      backBtn.textContent = (reviewReturnScreen === 'quiz' && quizItems.length > 0) ? '← Back to Quiz' : '← Categories';
+
+      const container = document.getElementById('review-list-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-2xs">
+            <div class="text-sm font-bold text-slate-800">${all.length === 0 ? "No Wrong or Don't Know questions yet" : "No questions match this filter"}</div>
+            <p class="text-xs text-slate-500 mt-1">${all.length === 0 ? 'Take any quiz and any wrong answers or "Don\'t know" selections will automatically appear here.' : 'Switch the filter above to see your other saved questions.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((entry, idx) => {
+        const raw = findQuestionById(entry.id);
+        if (!raw) return '';
+        const p = raw.phase || entry.phase || 1;
+        const st = ACCENT_STYLES[PHASE_META[String(p)].accent];
+        const statusBadge = entry.status === 'dont_know'
+          ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">? Don\'t Know</span>'
+          : '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-200">✗ Wrong</span>';
+        const refLabel = p === 1 ? `RPL #${raw.id}` : (raw.page || '');
+        const expBox = raw.exp
+          ? `<div class="mt-2 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">Why:</strong> ${escapeHtml(raw.exp)}</div>`
+          : '';
+        return `
+          <div class="bg-white rounded-2xl border ${entry.status === 'dont_know' ? 'border-amber-200' : 'border-rose-200'} p-4 sm:p-5 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold ${st.kicker}">#${idx + 1}</span>
+                ${statusBadge}
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${st.badge}">Phase ${p} • Cat ${raw.cat}</span>
+                ${refLabel ? `<span class="text-[11px] text-slate-400">${escapeHtml(refLabel)}</span>` : ''}
+              </div>
+              <button type="button" onclick="removeReviewItem(${JSON.stringify(String(raw.id))})" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-800 text-slate-600 transition">✓ Mark Learned</button>
+            </div>
+            <div class="text-sm font-bold text-slate-900 leading-snug mb-2.5">${escapeHtml(raw.q)}</div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-950">
+              ✓ ${escapeHtml(raw.opts[raw.ans])}
+            </div>
+            ${expBox}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startReviewQuiz(filterOverride, skipPush) {
+      const mode = filterOverride || reviewFilter;
+      const entries = getReviewEntries(mode);
+      if (!entries.length) {
+        showReviewList('home');
+        return;
+      }
+      activeCatKey = 'review';
+      const shuffleQ = document.getElementById('opt-shuffle-q').checked;
+      const shuffleO = document.getElementById('opt-shuffle-o').checked;
+
+      let pool = entries.map(e => findQuestionById(e.id)).filter(Boolean);
+      if (shuffleQ) pool = shuffleArr(pool);
+
+      quizItems = pool.map(raw => buildQuizItem(raw, shuffleO));
+      cardIndex = 0;
+
+      const st = getStyle();
+      const kicker = document.getElementById('quiz-kicker');
+      kicker.className = 'text-[11px] font-bold uppercase tracking-widest text-amber-700';
+      const modeLabel = mode === 'wrong' ? 'Wrong Answers' : (mode === 'dont_know' ? "Don't Know Items" : "Wrong & Don't Know");
+      kicker.textContent = `Separate Review Quiz • ${modeLabel} • ${quizItems.length} Questions`;
+      document.getElementById('quiz-title').textContent = `Practice: ${modeLabel}`;
+
+      document.getElementById('btn-check-all-top').className = `px-3 py-1.5 rounded-lg ${st.btn} text-white font-bold transition shadow-2xs`;
+      document.getElementById('btn-check-all-bottom').className = `px-4 py-2 rounded-xl ${st.btn} text-white text-sm font-bold transition shadow-xs`;
+
+      document.getElementById('test-home').classList.add('hidden');
+      document.getElementById('test-review').classList.add('hidden');
+      document.getElementById('test-quiz').classList.remove('hidden');
+      document.getElementById('result-banner').classList.add('hidden');
+
+      if (!skipPush) pushNavState('quiz', 'review');
+      updateReviewBadges();
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1709,13 +1992,16 @@
     }
 
     function renderQuestionCard(item, idx) {
-      const st = getStyle();
+      const itemPhase = item.phase || currentPhase;
+      const st = ACCENT_STYLES[PHASE_META[String(itemPhase)].accent];
       const letters = ['A', 'B', 'C', 'D'];
       const isRight = item.checked && item.selected === item.ans;
-      const isWrong = item.checked && item.selected !== item.ans;
+      const isDontKnow = item.checked && item.selected === 'dont_know';
+      const isWrong = item.checked && item.selected !== item.ans && !isDontKnow;
 
       let borderCls = 'border-slate-200';
       if (isRight) borderCls = 'border-emerald-300 ring-1 ring-emerald-200/70';
+      else if (isDontKnow) borderCls = 'border-amber-300 ring-1 ring-amber-200/70';
       else if (isWrong) borderCls = 'border-rose-300 ring-1 ring-rose-200/70';
 
       const optsHtml = item.opts.map((optText, oIdx) => {
@@ -1755,7 +2041,32 @@
         `;
       }).join('');
 
-      const refLabel = currentPhase === 1 ? `RPL #${item.id}` : (item.page || '');
+      const dkChosen = item.selected === 'dont_know';
+      let dkCls = 'border-dashed border-slate-300 bg-slate-50/70 hover:border-amber-400 hover:bg-amber-50/50 text-slate-600';
+      let dkLetterCls = 'bg-white text-slate-500 border-slate-300';
+      let dkTag = '';
+      if (!item.checked) {
+        if (dkChosen) {
+          dkCls = 'border-amber-500 bg-amber-50 text-amber-950 ring-1 ring-amber-400/50 font-semibold';
+          dkLetterCls = 'bg-amber-500 text-white border-amber-500';
+        }
+      } else if (dkChosen) {
+        dkCls = 'border-amber-400 bg-amber-50 text-amber-950 font-semibold';
+        dkLetterCls = 'bg-amber-500 text-white border-amber-500';
+        dkTag = '<span class="ml-auto text-[11px] font-bold text-amber-700 whitespace-nowrap pl-2">? Don\'t know</span>';
+      } else {
+        dkCls = 'border-slate-100 bg-slate-50/60 text-slate-400';
+        dkLetterCls = 'bg-slate-100 text-slate-400 border-slate-200';
+      }
+      const dkBtnHtml = `
+        <button type="button" onclick="selectOption(${idx}, 'dont_know')" class="opt-btn w-full text-left rounded-xl border px-3.5 py-2.5 text-sm flex items-start gap-2.5 ${dkCls}">
+          <span class="w-5 h-5 rounded-md border text-[11px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5 ${dkLetterCls}">?</span>
+          <span class="leading-snug">Don't know</span>
+          ${dkTag}
+        </button>
+      `;
+
+      const refLabel = itemPhase === 1 ? `RPL #${item.id}` : (item.page || '');
 
       let footerHtml = '';
       if (!item.checked) {
@@ -1768,10 +2079,14 @@
         `;
       } else {
         const statusMsg = isRight
-          ? '<span class="text-xs font-bold text-emerald-700">✓ Correct!</span>'
-          : (item.selected === null
-              ? '<span class="text-xs font-bold text-amber-700">Unanswered — correct answer highlighted above</span>'
-              : '<span class="text-xs font-bold text-rose-700">✗ Incorrect — correct answer highlighted in green</span>');
+          ? (item.clearedFromReview
+              ? '<span class="text-xs font-bold text-emerald-700">✓ Correct! Removed from Wrong &amp; Don\'t Know list</span>'
+              : '<span class="text-xs font-bold text-emerald-700">✓ Correct!</span>')
+          : (isDontKnow
+              ? '<span class="text-xs font-bold text-amber-700">? Don\'t know — added to Wrong &amp; Don\'t Know list</span>'
+              : (item.selected === null
+                  ? '<span class="text-xs font-bold text-amber-700">Unanswered — correct answer highlighted above</span>'
+                  : '<span class="text-xs font-bold text-rose-700">✗ Incorrect — added to Wrong &amp; Don\'t Know list</span>'));
         const expBox = item.exp
           ? `<div class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">Why:</strong> ${escapeHtml(item.exp)}</div>`
           : '';
@@ -1792,7 +2107,7 @@
             </div>
             ${scopePill(item.scope)}
           </div>
-          <div class="space-y-2">${optsHtml}</div>
+          <div class="space-y-2">${optsHtml}${dkBtnHtml}</div>
           ${footerHtml}
         </div>
       `;
@@ -1823,7 +2138,10 @@
       const item = quizItems[idx];
       if (!item || item.checked) return;
       item.selected = oIdx;
-      if (document.getElementById('opt-auto-check').checked) item.checked = true;
+      if (document.getElementById('opt-auto-check').checked) {
+        item.checked = true;
+        recordItemOutcome(item);
+      }
       if (quizViewMode === 'list') {
         const el = document.getElementById('q-card-' + idx);
         if (el) el.outerHTML = renderQuestionCard(item, idx);
@@ -1837,6 +2155,7 @@
       const item = quizItems[idx];
       if (!item || item.selected === null) return;
       item.checked = true;
+      recordItemOutcome(item);
       if (quizViewMode === 'list') {
         const el = document.getElementById('q-card-' + idx);
         if (el) el.outerHTML = renderQuestionCard(item, idx);
@@ -1847,7 +2166,12 @@
     }
 
     function checkAllAnswered() {
-      quizItems.forEach(x => { x.checked = true; });
+      quizItems.forEach(x => {
+        if (!x.checked) {
+          x.checked = true;
+          recordItemOutcome(x);
+        }
+      });
       renderQuiz();
       document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1856,7 +2180,9 @@
       const total = quizItems.length;
       const checked = quizItems.filter(x => x.checked).length;
       const correct = quizItems.filter(x => x.checked && x.selected === x.ans).length;
-      const wrong = checked - correct;
+      const dkCount = quizItems.filter(x => x.checked && x.selected === 'dont_know').length;
+      const wrongCount = quizItems.filter(x => x.checked && x.selected !== null && x.selected !== x.ans && x.selected !== 'dont_know').length;
+      const missed = checked - correct;
 
       const pill = document.getElementById('quiz-live-score');
       if (checked === 0) {
@@ -1886,15 +2212,21 @@
         document.getElementById('result-headline').className = passed
           ? 'text-base sm:text-lg font-extrabold text-emerald-950'
           : 'text-base sm:text-lg font-extrabold text-rose-950';
-        document.getElementById('result-detail').textContent = wrong === 0
+        const unansCount = missed - wrongCount - dkCount;
+        const parts = [`${correct} right`];
+        if (wrongCount > 0) parts.push(`${wrongCount} wrong`);
+        if (dkCount > 0) parts.push(`${dkCount} don't know`);
+        if (unansCount > 0) parts.push(`${unansCount} unanswered`);
+        document.getElementById('result-detail').textContent = missed === 0
           ? 'Perfect score! Every question answered correctly.'
-          : `${correct} right • ${wrong} missed — review below or retry only the missed questions.`;
+          : `${parts.join(' • ')} — wrongs & don't knows saved to your separate list.`;
         document.getElementById('result-detail').className = passed
           ? 'text-xs sm:text-sm mt-0.5 text-emerald-800'
           : 'text-xs sm:text-sm mt-0.5 text-rose-800';
         const retryBtn = document.getElementById('btn-retry-missed');
-        retryBtn.classList.toggle('hidden', wrong === 0);
-        if (wrong > 0) retryBtn.textContent = `Retry Missed (${wrong})`;
+        retryBtn.classList.toggle('hidden', missed === 0);
+        if (missed > 0) retryBtn.textContent = `Retry Missed (${missed})`;
+        updateReviewBadges();
       } else {
         banner.classList.add('hidden');
       }
@@ -1904,17 +2236,17 @@
       const shuffleO = document.getElementById('opt-shuffle-o').checked;
       const missed = quizItems.filter(x => x.selected !== x.ans);
       if (!missed.length) return;
-      const rawPool = PHASE_QUESTIONS[String(currentPhase)] || [];
-      quizItems = missed.map(m => buildQuizItem(rawPool.find(q => q.id === m.id), shuffleO));
+      quizItems = missed.map(m => buildQuizItem(findQuestionById(m.id), shuffleO));
       cardIndex = 0;
-      document.getElementById('quiz-kicker').textContent = `Phase ${currentPhase} • Retry Missed • ${quizItems.length} Questions`;
+      document.getElementById('quiz-kicker').textContent = `Retry Missed & Don't Know • ${quizItems.length} Questions`;
       document.getElementById('result-banner').classList.add('hidden');
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function resetCurrentQuiz() {
-      startQuiz(activeCatKey, activeCatKey === 'mock20');
+      if (activeCatKey === 'review') startReviewQuiz(reviewFilter);
+      else startQuiz(activeCatKey, activeCatKey === 'mock20');
     }
 
     function moveCard(delta) {
@@ -1936,6 +2268,7 @@
         const item = quizItems[cardIndex];
         if (!item) return;
         if (['1', '2', '3', '4'].includes(e.key)) selectOption(cardIndex, parseInt(e.key, 10) - 1);
+        else if (e.key === '5' || e.key === '?' || e.key === 'd' || e.key === 'D') selectOption(cardIndex, 'dont_know');
         else if (e.key === 'Enter') {
           if (!item.checked && item.selected !== null) checkOne(cardIndex);
           else if (item.checked && cardIndex < quizItems.length - 1) moveCard(1);
@@ -1952,7 +2285,11 @@
       closePopover();
       renderShell();
       if (mainMode === 'test') {
-        if (st.screen === 'quiz' && st.catKey != null) {
+        if (st.screen === 'review') {
+          showReviewList(null, true);
+        } else if (st.screen === 'quiz' && st.catKey === 'review') {
+          startReviewQuiz(reviewFilter, true);
+        } else if (st.screen === 'quiz' && st.catKey != null) {
           startQuiz(st.catKey, st.catKey === 'mock20', true);
         } else {
           showTestHome(true);
